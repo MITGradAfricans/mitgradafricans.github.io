@@ -82,6 +82,7 @@ If the key is not available, users see “Our events calendar is being configure
 - `src/assets/` — Images and static assets
 - `styles/` — Global CSS split by section; all imported via `styles.css`
 - `index.html` — App entry (loads `src/main.tsx`)
+- `supabase/` — Database for the hackathon vote and its tests (organiser guide: `docs/hackathon-voting.md`)
 - `vite.config.ts` — Vite configuration (base path, plugins)
 - `package.json` — Scripts and dependencies
 

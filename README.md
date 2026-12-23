@@ -76,7 +76,7 @@ If the key is not available, users see “Our events calendar is being configure
 
 ## Project Structure
 
-- `src/pages/` — Page components (Home, About, Resources, Events, FAQ)
+- `src/pages/` — Page components (Home, About, Resources, Events, FAQ, Hackathon)
 - `src/components/` — UI components (Navbar, HeroSection, Team, Footer, etc.)
 - `src/constants/teamMembers.ts` — Team roster data used by the Team section
 - `src/assets/` — Images and static assets
@@ -93,6 +93,7 @@ The React app is the source of truth for all pages. Legacy `.html` paths are red
 - About (pillars copy & images): `src/pages/About.tsx`
 - Team members list (name, role, dept, country, links, photo): `src/constants/teamMembers.ts`
 - Events (upcoming cards + embedded calendar): `src/pages/Events.tsx`
+- Hackathon details, trainers, judging criteria and registration link: `src/constants/hackathon.ts` (layout in `src/pages/Hackathon.tsx`)
 - Resources cards: `src/pages/Resources.tsx`
 - FAQ items and form links: `src/pages/Faq.tsx`
 - Navbar labels/links: `src/components/Navbar.tsx`

@@ -1,0 +1,126 @@
+export type HackathonTrainer = {
+  name: string;
+  brand?: string;
+  expertise: string;
+  /** Add a photo only after the trainer has agreed to its publication. */
+  photo?: string;
+};
+
+export type HackathonSession = {
+  time: string;
+  topic: string;
+  trainers: string;
+  icon: string;
+};
+
+export type JudgingCriterion = {
+  name: string;
+  weight: number;
+  question: string;
+};
+
+export type RegistrationState = "open" | "comingSoon" | "closed";
+
+export const hackathon = {
+  name: "Agritech & AI Hackathon",
+  tagline:
+    "Agriculture, Artificial Intelligence, and Innovation: two days to build the future of Burundi's agricultural enterprises.",
+  slogan: "Innovate Today, Feed Tomorrow.",
+  dates: "December 26 – 27, 2026",
+  city: "Bujumbura",
+  hours: "08:00 AM – 5:00 PM",
+  timeZoneLabel: "Bujumbura time (UTC+2)",
+  trainingHours: "09:00 AM – 1:00 PM",
+  venue: "Ngagara 4, Africa Boulevard No. 2, Bujumbura",
+  spots: 30,
+  partners: ["Wonder Burundi Initiatives", "MIT AGA"],
+  /** 5:00 PM in Bujumbura on the last day. */
+  endsAt: "2026-12-27T17:00:00+02:00",
+  /**
+   * The organisers' registration form. Leave empty to show "coming soon".
+   * Open the link in a private window before adding it: the one printed on the
+   * first flyer (forms.gle/Uwp7DUUnRWaQ7JKf9) does not work.
+   */
+  registrationUrl: "",
+};
+
+export const hackathonTrainers: HackathonTrainer[] = [
+  {
+    name: "Dally",
+    expertise: "Trainer in Electronics, IoT, and Arduino",
+  },
+  {
+    name: "Jitimay Joshua",
+    expertise: "Software Engineer, specialist in IoT and connected systems",
+  },
+  {
+    name: "Hori",
+    expertise: "Trainer in Agriculture, mentors agricultural entrepreneurs",
+  },
+  {
+    name: "Carmel",
+    brand: "Artcal'O",
+    expertise: "Software Developer & Entrepreneur, Co-founder of K SQUAD",
+  },
+];
+
+export const hackathonSessions: HackathonSession[] = [
+  {
+    time: "09:00 AM – 10:00 AM",
+    topic: "AI",
+    trainers: "Carmel",
+    icon: "fa-microchip",
+  },
+  {
+    time: "10:00 AM – 11:00 AM",
+    topic: "IoT",
+    trainers: "Joshua & Dally",
+    icon: "fa-wifi",
+  },
+  {
+    time: "11:00 AM – 12:00 PM",
+    topic: "Entrepreneurship",
+    trainers: "Carmel",
+    icon: "fa-chart-line",
+  },
+  {
+    time: "12:00 PM – 1:00 PM",
+    topic: "Agriculture",
+    trainers: "Hori",
+    icon: "fa-seedling",
+  },
+];
+
+export const judgingCriteria: JudgingCriterion[] = [
+  {
+    name: "Technical execution",
+    weight: 30,
+    question:
+      "Does the prototype work? Is the AI doing something meaningful, not just decorative?",
+  },
+  {
+    name: "Africa Fit",
+    weight: 30,
+    question:
+      "Is this tool built for the people and context it claims to serve? Would it actually be useful to them?",
+  },
+  {
+    name: "Feasibility",
+    weight: 25,
+    question:
+      "Is the scope realistic? Could a small team continue building this after the hackathon?",
+  },
+  {
+    name: "Clarity of demo",
+    weight: 15,
+    question:
+      "Can a non-technical judge understand what the tool does and why it matters in under two minutes?",
+  },
+];
+
+export function getRegistrationState(now = new Date()): RegistrationState {
+  if (now.getTime() >= new Date(hackathon.endsAt).getTime()) {
+    return "closed";
+  }
+  return hackathon.registrationUrl ? "open" : "comingSoon";
+}

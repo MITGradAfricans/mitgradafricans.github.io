@@ -1,0 +1,175 @@
+# Spec Delta
+
+## Purpose
+
+Lets judges score hackathon teams and the audience choose a favourite, keeps every vote private until organisers publish, and produces a fair, repeatable result.
+
+## ADDED Requirements
+
+### Requirement: Voting codes
+The system SHALL require a personal voting code to vote. Each code SHALL belong to one voter, be either a judge code or an audience code, and be impractical to guess. Organisers SHALL be able to cancel a code.
+
+#### Scenario: Valid code
+- **WHEN** a voter enters a valid code while voting is open
+- **THEN** they see the ballot for their role: scoring for a judge, or choosing a favourite for an audience member
+
+#### Scenario: Unknown or cancelled code
+- **WHEN** someone enters a code that does not exist or was cancelled
+- **THEN** they see the same "code not recognised" message in both cases, and no ballot
+
+#### Scenario: Code typed differently
+- **WHEN** a voter types a valid code in lower case, or with spaces or hyphens
+- **THEN** the system accepts it
+
+#### Scenario: Votes from a cancelled code
+- **WHEN** organisers cancel a code before publication
+- **THEN** scores or votes already saved with that code are left out of the results
+
+#### Scenario: Judge loses their code
+- **WHEN** organisers replace a judge's code
+- **THEN** the old code stops working, and the new code opens the same ballot with all saved scores
+
+#### Scenario: Audience code used to score
+- **WHEN** a request tries to submit judge scores with an audience code
+- **THEN** the system rejects it and stores nothing
+
+### Requirement: Finding the voting page
+The hackathon page SHALL link to the voting page, and the voting page SHALL have an address that can be printed with each code.
+
+#### Scenario: Voter has a paper code
+- **WHEN** a voter opens the printed address or follows the link on the hackathon page
+- **THEN** they reach the place to enter their code
+
+### Requirement: Judge scoring
+A judge SHALL score each team on all four judging criteria, using whole numbers from 1 to 10. The system SHALL accept a team's scores only when all four are present and valid.
+
+#### Scenario: Complete scores
+- **WHEN** a judge submits four valid scores for a team
+- **THEN** the system stores them and confirms that they were saved
+
+#### Scenario: Missing or invalid score
+- **WHEN** a judge submits a team with a missing score or one outside 1 to 10
+- **THEN** the system stores nothing for that team, and shows which score needs fixing
+
+#### Scenario: Judge returns later
+- **WHEN** a judge enters their code again while voting is open
+- **THEN** they see the scores they already saved and which teams still need scoring
+
+### Requirement: Audience vote
+An audience member SHALL choose exactly one team as their favourite. Audience votes SHALL count only towards the People's Choice award and MUST NOT affect the judges' ranking.
+
+#### Scenario: Audience member votes
+- **WHEN** an audience member chooses a team and submits
+- **THEN** the system stores one vote for that team and confirms that it was saved
+
+#### Scenario: Judges' ranking stays separate
+- **WHEN** audience votes are added or changed
+- **THEN** every team's judge score and rank stay the same
+
+### Requirement: Changing a vote
+Voters SHALL be able to change their own scores or choice until voting closes. A change SHALL replace the earlier vote, never add another.
+
+#### Scenario: Audience member changes their mind
+- **WHEN** an audience member submits a different team before voting closes
+- **THEN** only the new choice counts
+
+### Requirement: Voting window
+The system SHALL accept votes only while organisers have voting open. This MUST be enforced where votes are stored, not only on the page.
+
+#### Scenario: Before voting opens
+- **WHEN** a voter enters a valid code before voting opens
+- **THEN** they are told that voting has not opened yet
+
+#### Scenario: Voting closes while a ballot is open
+- **WHEN** a voter submits a ballot after organisers close voting
+- **THEN** the system rejects it, stores nothing, and tells the voter that voting has closed
+
+#### Scenario: Voting closed too early
+- **WHEN** organisers reopen voting before results are published
+- **THEN** voters can vote again, and everything saved earlier is kept
+
+#### Scenario: Results already published
+- **WHEN** organisers try to reopen voting after publication
+- **THEN** the system refuses and the published results stay the same
+
+### Requirement: Stable team list
+The system SHALL refuse to open voting when there are no teams. Once voting has opened, it SHALL refuse to add or remove teams, but SHALL allow spelling corrections until results are published.
+
+#### Scenario: Team added after voting opened
+- **WHEN** organisers try to add or remove a team after voting has opened
+- **THEN** the system refuses and all saved votes are kept
+
+### Requirement: Unreliable connections
+The voting page SHALL never tell a voter that a vote was saved unless it was stored. When saving fails, it SHALL keep what the voter entered and let them try again.
+
+#### Scenario: Connection drops during submission
+- **WHEN** a submission fails because of the connection
+- **THEN** the voter sees that it was not saved, their entries are still there, and they can retry
+
+#### Scenario: Retry after a lost confirmation
+- **WHEN** a vote was stored but the confirmation was lost, and the voter submits again
+- **THEN** the vote still counts only once
+
+### Requirement: Judge score calculation
+A judge's total for a team SHALL be a score out of 100: each criterion's score divided by 10, multiplied by its weight, then added together. A team's score SHALL be the average of its judges' totals. Teams SHALL be ranked from highest to lowest score.
+
+#### Scenario: Weighted total
+- **WHEN** a judge gives 8 for Technical execution, 9 for Africa Fit, 6 for Feasibility and 10 for Clarity of demo
+- **THEN** that judge's total for the team is 81 out of 100
+
+#### Scenario: Tied teams
+- **WHEN** two teams have the same score before rounding
+- **THEN** they share the same rank, and organisers decide how to break the tie
+
+### Requirement: Private until published
+Scores, votes, totals and voting codes MUST NOT be available to the public before organisers publish the results. After publication, only each team's judge score and rank, and the name of the People's Choice winner or joint winners, SHALL be public. Audience vote counts MUST NOT be public.
+
+#### Scenario: Someone looks for early results
+- **WHEN** anyone without organiser access requests results before publication, from the page or directly from the voting service
+- **THEN** they receive no scores, votes, totals or rankings
+
+#### Scenario: Individual votes stay private
+- **WHEN** results are published
+- **THEN** no one can see how a particular judge scored or which team a particular audience member chose
+
+### Requirement: Publishing results
+Only organisers SHALL be able to publish results, and only after voting has closed. The system SHALL refuse to publish unless there are at least two active judges and each of them has scored every team.
+
+#### Scenario: Results are published
+- **WHEN** organisers publish the results
+- **THEN** the hackathon page shows the judges' ranking with each team's score, and the People's Choice winner in a separate section
+
+#### Scenario: A judge has not finished
+- **WHEN** organisers try to publish while an active judge has unscored teams
+- **THEN** the system refuses and says which judge and teams are missing
+
+#### Scenario: Too few judges
+- **WHEN** organisers try to publish with fewer than two active judges
+- **THEN** the system refuses, because a single judge's scores would be identifiable
+
+#### Scenario: Audience vote is tied or empty
+- **WHEN** the audience vote is tied for first place
+- **THEN** all tied teams are shown as joint People's Choice winners
+- **AND** if no audience votes were cast, no People's Choice winner is shown
+
+#### Scenario: Something changes after publication
+- **WHEN** a code is cancelled or a vote record is changed after publication
+- **THEN** the published results stay the same
+
+#### Scenario: Results are not published yet
+- **WHEN** a visitor opens the hackathon page before publication
+- **THEN** the page shows no scores, rankings or winners
+
+### Requirement: Lasting results
+Published results SHALL stay visible on the hackathon page after the voting service is paused or removed.
+
+#### Scenario: Voting service is gone
+- **WHEN** a visitor opens the hackathon page after the voting service has been shut down
+- **THEN** the published results still appear
+
+### Requirement: Minimal personal data
+The system SHALL NOT ask voters for their name, email or phone number. Organisers SHALL be able to see which judge a code belongs to, and MUST NOT publish it.
+
+#### Scenario: Audience member votes
+- **WHEN** an audience member votes
+- **THEN** they are asked only for their voting code and their choice

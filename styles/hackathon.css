@@ -1,0 +1,290 @@
+/* Hackathon page and its card on the Events page */
+.hackathon-page,
+.hackathon-feature {
+  --hack-green: #07594c;
+  --hack-green-dark: #053f36;
+  --hack-lime: #b5f044;
+  --hack-navy: #181a4b;
+  --hack-cream: #f9f5ee;
+}
+
+.hackathon-page {
+  background: var(--hack-cream);
+}
+
+/* Hero */
+.hackathon-hero {
+  height: auto;
+  min-height: 80vh;
+  background: linear-gradient(
+    160deg,
+    var(--hack-green-dark),
+    var(--hack-green) 60%
+  );
+}
+
+.hackathon-hero .hackathon-hero-content {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-top: 2rem;
+  text-align: left;
+  color: var(--white);
+}
+
+.hackathon-eyebrow {
+  color: var(--hack-lime);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hackathon-hero .hero-headline {
+  margin: 0;
+}
+
+.hackathon-highlight {
+  color: var(--hack-lime);
+}
+
+.hackathon-tagline {
+  max-width: 38rem;
+  font-size: 1.2rem;
+}
+
+.hackathon-register {
+  background: var(--hack-lime);
+  color: var(--hack-green-dark);
+}
+
+.hackathon-register:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.hackathon-register:focus-visible,
+.hackathon-feature a:focus-visible {
+  outline: 3px solid var(--aga-yellow);
+  outline-offset: 3px;
+}
+
+.hackathon-registration-note {
+  font-weight: 600;
+}
+
+.hackathon-stripe {
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--aga-red) 33.3%,
+    var(--aga-yellow) 33.3% 66.6%,
+    var(--aga-green) 66.6%
+  );
+}
+
+/* Sections */
+.hackathon-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem 0;
+}
+
+.hackathon-section:last-of-type {
+  padding-bottom: 5rem;
+}
+
+.hackathon-section h2 {
+  font-family: "arbotek", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--hack-green);
+  margin-bottom: 1.5rem;
+}
+
+.hackathon-section h3 {
+  color: var(--hack-navy);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.hackathon-section ul,
+.hackathon-section ol {
+  list-style: none;
+}
+
+.hackathon-facts,
+.hackathon-trainers,
+.hackathon-program ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.hackathon-facts dt {
+  color: var(--hack-green);
+  font-weight: 700;
+}
+
+.hackathon-facts dt i {
+  width: 1.4rem;
+}
+
+.hackathon-facts dd {
+  color: var(--hack-navy);
+  font-weight: 600;
+}
+
+.hackathon-facts dd span {
+  display: block;
+  color: var(--dark-gray);
+  font-weight: 400;
+}
+
+.hackathon-trainers img,
+.hackathon-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+}
+
+.hackathon-trainers img {
+  display: block;
+  object-fit: cover;
+}
+
+.hackathon-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hack-green);
+  color: var(--hack-lime);
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.hackathon-trainers h3 span {
+  color: var(--hack-green);
+}
+
+.hackathon-program {
+  background: var(--hack-navy);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.hackathon-program h2 {
+  color: var(--aga-yellow);
+  margin-bottom: 0.25rem;
+}
+
+.hackathon-program ol {
+  margin-top: 1.5rem;
+}
+
+.hackathon-program li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hackathon-program li i {
+  color: var(--hack-lime);
+  font-size: 1.5rem;
+}
+
+.hackathon-program h3 {
+  color: var(--white);
+}
+
+.hackathon-criteria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.hackathon-criteria li {
+  display: flex;
+  gap: 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.hackathon-weight {
+  color: var(--hack-green);
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.hackathon-slogan {
+  margin-top: 3rem;
+  color: var(--hack-green);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Card on the Events page */
+.hackathon-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: var(--hack-green);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.hackathon-feature h2 {
+  font-family: "arbotek", sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.2;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.hackathon-feature .btn {
+  flex-shrink: 0;
+  background: var(--hack-lime);
+  color: var(--hack-green-dark);
+}
+
+.hackathon-feature .btn:hover {
+  background: var(--white);
+}
+
+@media (max-width: 1024px) {
+  .hackathon-facts,
+  .hackathon-trainers,
+  .hackathon-program ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hackathon-section {
+    padding: 3rem 1rem 0;
+  }
+
+  .hackathon-criteria {
+    grid-template-columns: 1fr;
+  }
+
+  .hackathon-feature {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .hackathon-facts,
+  .hackathon-program ol {
+    grid-template-columns: 1fr;
+  }
+}

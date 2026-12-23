@@ -1,0 +1,131 @@
+# Design
+
+## Context
+
+See proposal.md for motivation and the specs for required behavior. These facts shape the approach:
+
+- The site is a static React app on GitHub Pages. It has no server, so anything in the page or its build is public, and rules can only be enforced in the database.
+- Routing uses `HashRouter`, so shareable addresses look like `https://aga.mit.edu/#/hackathon`.
+- There is no shared layout. Each page renders its own `HeroSection` (which contains the navbar) and `Footer`.
+- There is no automated test suite. Type check, build and manual checks are the current gates.
+- The deploy builds with Node 20.
+- The event starts on December 26, 2026, and voters will mostly be on phones, possibly with a weak connection.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Get the event page live before voting is finished.
+- Keep votes private and valid even if someone calls the database directly.
+- Leave organisers with a simple routine on the day, and a fallback that needs no code.
+
+**Non-Goals:**
+
+- An organiser admin screen. Organisers use the Supabase dashboard.
+- Team sign-up or project uploads on the site.
+- Registration on the site. It stays in the organisers' form.
+- Support for future hackathons. The data model covers this one event.
+- French or Kirundi versions of the pages.
+
+## Decisions
+
+### 1. Supabase as the hosted database
+
+Supabase provides Postgres with an HTTP interface, so rules live next to the data and no server has to be run. The free plan is enough for about 30 attendees.
+
+*Alternatives:* Firebase can do this too, but weighted averages, completeness checks and ranking are simpler in SQL. A custom server means more to build and operate in three days.
+
+### 2. Voting codes instead of email accounts
+
+Organisers create a random 10-character code per voter and hand it out on paper. Codes leave out look-alike characters (`0/O`, `1/I/L`). The database stores only a SHA-256 hash, so codes can't be read back after they are created. With about 31 possible characters per position, a code has roughly 8 × 10^14 possibilities, which makes guessing impractical. The database converts codes to upper case and strips spaces and hyphens before hashing, both when creating and when checking them.
+
+Replacing a judge's code changes the hash on the same voter record, so saved scores are kept. Lost audience codes are not replaced: nothing links them to a person, so the old one could not be cancelled and might be used for a second vote. Slips tell the audience to take a photo of their code.
+
+*Alternative:* email sign-in. Supabase's built-in email is currently limited to 2 messages an hour for the whole project, so it would need a separate mail provider. It would also collect personal data and fail for anyone who can't open their inbox at the venue.
+
+### 3. The database is reachable only through four functions
+
+The tables have row-level security on with no policies, and the public roles `anon` and `authenticated` have no rights on them. The page can call only these functions:
+
+| Function | Purpose |
+| --- | --- |
+| `hackathon_ballot(code)` | Returns the role, voting state, teams and the voter's own saved ballot |
+| `hackathon_submit_scores(code, team, four scores)` | Saves or replaces one judge's scores for one team |
+| `hackathon_submit_favourite(code, team)` | Saves or replaces one audience vote |
+| `hackathon_results()` | Returns team names, judge scores, ranks and the People's Choice winner names, or nothing until published. Never returns vote counts |
+
+They run as `security definer` with an empty `search_path` and fully qualified names. Execute rights are revoked from `public`, `anon` and `authenticated` for every function first, because Postgres and Supabase grant them by default. Then `anon` gets execute on these four only. Each function checks the code, role and voting state itself.
+
+Organiser functions (create, replace or cancel codes, open, close, publish, check progress, reset) get no public grant and run only from the dashboard.
+
+### 4. Plain `fetch`, no client library
+
+The page makes four kinds of request, which `fetch` handles in one small service file, like `src/services/googleCalendar.ts`. The current `@supabase/supabase-js` also asks for Node 22, while the deploy uses Node 20.
+
+### 5. Data model
+
+- `hackathon_state`: a single row with `not_open`, `open`, `closed` or `published`
+- `hackathon_teams`: name, short description
+- `hackathon_voters`: code hash, role, active flag, and a label for judges only
+- `hackathon_scores`: voter, team and four whole-number columns, each checked to be 1–10; unique on voter and team
+- `hackathon_favourites`: voter and team; unique on voter
+- `hackathon_published`: the final results, written once at publication
+
+Voting can only move in these ways, and every other move is refused:
+
+```
+not_open → open → closed → published
+             ↑       │
+             └───────┘  reopen
+```
+
+The one exception is `hackathon_reset`, which deletes all teams, codes, scores, votes and results and returns to `not_open`. It is for clearing the rehearsal and requires typing a confirmation phrase.
+
+Publishing checks that there are at least two active judges and no missing scores, then writes the final results in the same transaction. `hackathon_results()` reads only that copy, so later changes can't alter what was published. A database trigger blocks adding or deleting teams once voting has opened.
+
+The unique constraints make a retry or a changed vote replace the old one instead of adding to it. Votes lock the state row while saving, so a vote can't slip in after closing.
+
+Averages keep full precision for ranking. The page rounds to one decimal. Scores from cancelled judge codes and votes from cancelled audience codes are left out of the results. If the audience vote is tied, all tied teams are shown as joint winners.
+
+### 6. Published results are also saved in the site
+
+The page reads results from the database at first, so they appear as soon as organisers publish. A follow-up pull request then copies them to `src/constants/hackathonResults.ts`, which takes priority. This is needed because Supabase pauses free projects after about a week of low activity.
+
+### 7. Link from the Events page, not the navbar
+
+A sixth navbar link makes labels wrap at around 800 pixels wide. The event is also temporary, so it gets a feature card at the top of the Events page.
+
+### 8. Content in one constants file
+
+Trainers, sessions, criteria and the registration link live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The registration link can be empty, which shows the "coming soon" message. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
+
+## Risks / Trade-offs
+
+- **Voting is not ready in time** → The event page ships first. Voting must pass a full rehearsal by the evening of December 26. If it doesn't, use paper score sheets with the same four criteria and a spreadsheet for the totals.
+- **Weak internet at the venue** → Entries stay on screen when saving fails, and retries are safe. Keep paper score sheets on hand in any case.
+- **A lost or shared code** → Organisers replace a judge's code or cancel any code they can identify. A lost audience code is a lost vote. Anyone holding a code can use it, so judge codes are handed over in person.
+- **The rehearsal shows made-up results on the live site** → Name the teams "TEST 1" and so on, publish only long enough to check, then reset straight away.
+- **Code guessing** → Codes are too long to guess in practice. There is no separate rate limit.
+- **Teams vote for themselves in People's Choice** → Accepted. It is a separate award, and organisers can announce that rule.
+- **A dashboard user can read and change votes** → Limit dashboard access to two named organisers who are not judges. The published copy is protected from later mistakes, but not from someone with this access who changes it on purpose.
+- **A wrong permission exposes votes** → An SQL test acts as the public role and confirms that tables and organiser functions are refused. Repeat the check with real HTTP requests before the event.
+- **GitGuardian** → If PR #12 is merged before its API key is added, every deploy is blocked, including this one.
+
+## Migration Plan
+
+1. Merge the event page. It works without the database.
+2. Create the Supabase project, run the SQL file and its test, then add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to GitHub Actions. Both are public by design. The secret key never goes into the repo or GitHub.
+3. Merge the voting page and rehearse on the live site with test codes. Then clear the test data.
+4. On the day: add teams, create codes, open voting, check that every judge has finished, close voting, publish. If a judge is unfinished after closing, reopen.
+5. Afterwards: save the results into the site, export a backup, then delete the voter and vote records.
+
+**Rollback:** revert the pull request. The event page and the voting page can be reverted separately.
+
+## Open Questions
+
+None of these change what gets built:
+
+- Who are the judges? If trainers mentor teams, organisers should decide whether they may also judge.
+- Does the training program run on both days, or only on December 26? The flyer doesn't say, so the page repeats its wording.
+- When does voting open and close on December 27?
+- Which AGA account will own the Supabase project?

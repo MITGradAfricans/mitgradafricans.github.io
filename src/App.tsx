@@ -4,6 +4,7 @@ import About from "./pages/About";
 import Resources from "./pages/Resources";
 import Events from "./pages/Events";
 import Faq from "./pages/Faq";
+import Hackathon from "./pages/Hackathon";
 import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path="/resources" element={<Resources />} />
         <Route path="/events" element={<Events />} />
         <Route path="/faq" element={<Faq />} />
+        <Route path="/hackathon" element={<Hackathon />} />
 
         {/* Redirect legacy .html URLs → new paths */}
         <Route path="/about.html" element={<Navigate to="/about" replace />} />

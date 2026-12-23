@@ -9,7 +9,15 @@ permissions:
   contents: write  
 
 jobs:
+  gitguardian:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/gitguardian.yml
+    secrets:
+      GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+
   deploy:
+    needs: gitguardian # nothing is published if the scan fails
     runs-on: ubuntu-latest
 
     steps:

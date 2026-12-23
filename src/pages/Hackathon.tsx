@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import HackathonResultsSection from "../components/HackathonResultsSection";
 import HeroSection from "../components/HeroSection";
 import {
   getRegistrationState,
@@ -7,6 +10,8 @@ import {
   hackathonTrainers,
   judgingCriteria,
 } from "../constants/hackathon";
+import { savedResults } from "../constants/hackathonResults";
+import { fetchResults, isVotingConfigured } from "../services/hackathonVoting";
 
 function Registration() {
   const state = getRegistrationState();
@@ -46,6 +51,21 @@ function Registration() {
 }
 
 function Hackathon() {
+  const [results, setResults] = useState(savedResults);
+
+  useEffect(() => {
+    if (savedResults || !isVotingConfigured) return;
+    let active = true;
+    fetchResults()
+      .then((published) => active && setResults(published))
+      .catch(() => {
+        // Results are extra: the rest of the page works without them.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="hackathon-page">
       <HeroSection
@@ -66,6 +86,8 @@ function Hackathon() {
         </p>
       </HeroSection>
       <div className="hackathon-stripe" aria-hidden="true" />
+
+      {results && <HackathonResultsSection results={results} />}
 
       <section className="hackathon-section" aria-labelledby="hackathon-details">
         <h2 id="hackathon-details">Event Details</h2>
@@ -155,6 +177,11 @@ function Hackathon() {
             </li>
           ))}
         </ul>
+        {!results && (
+          <p className="hackathon-vote-link">
+            Have a voting code? <Link to="/hackathon/vote">Go to the voting page</Link>
+          </p>
+        )}
         <p className="hackathon-slogan">{hackathon.slogan}</p>
       </section>
 

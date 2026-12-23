@@ -229,6 +229,196 @@
   text-align: center;
 }
 
+.hackathon-vote-link {
+  margin-top: 2rem;
+  font-weight: 600;
+}
+
+.hackathon-vote-link a {
+  color: var(--hack-green);
+}
+
+/* Results */
+.hackathon-ranking {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  margin: 0.75rem 0 2rem;
+}
+
+.hackathon-ranking th,
+.hackathon-ranking td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.hackathon-ranking tbody th {
+  overflow-wrap: anywhere;
+}
+
+.hackathon-ranking thead {
+  background: var(--hack-navy);
+  color: var(--white);
+}
+
+.hackathon-peoples-choice {
+  border-left: 6px solid var(--aga-yellow);
+  padding-left: 1.25rem;
+}
+
+.hackathon-peoples-choice strong {
+  color: var(--hack-green);
+  font-size: 1.4rem;
+}
+
+/* Voting page */
+.hackathon-hero--short {
+  min-height: 0;
+}
+
+.hackathon-vote {
+  max-width: 800px;
+}
+
+/* Keeps focused fields clear of the fixed menu bar. */
+.hackathon-vote :is(h2, input, select, button) {
+  scroll-margin-top: 6rem;
+}
+
+.hackathon-vote h2:focus {
+  outline: none;
+}
+
+.hackathon-vote > * + * {
+  margin-top: 1.5rem;
+}
+
+.vote-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.vote-card fieldset {
+  border: 0;
+}
+
+.vote-card > label,
+.vote-card legend,
+.vote-criterion label {
+  color: var(--hack-navy);
+  font-weight: 700;
+}
+
+.vote-card legend {
+  font-size: 1.2rem;
+}
+
+.vote-card input:not([type="radio"]),
+.vote-card select {
+  font: inherit;
+  font-size: 1.1rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--hack-green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--hack-navy);
+}
+
+.vote-card input:not([type="radio"]) {
+  width: 100%;
+  margin: 0.75rem 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vote-card [aria-invalid="true"] {
+  border-color: var(--aga-red-dark);
+}
+
+.vote-criterion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.vote-choice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.vote-choice:has(input:checked) {
+  border-color: var(--hack-green);
+}
+
+.vote-choice input {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--hack-green);
+}
+
+.vote-choice span span {
+  display: block;
+}
+
+.vote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.vote-button {
+  font-family: inherit;
+  background: var(--hack-green);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.vote-button:hover {
+  background: var(--hack-green-dark);
+}
+
+.vote-problem {
+  color: var(--aga-red-dark);
+  font-weight: 600;
+}
+
+.vote-progress,
+.vote-actions [role="status"] {
+  color: var(--hack-green);
+  font-weight: 700;
+}
+
+.vote-link-button {
+  background: none;
+  border: 0;
+  color: var(--hack-green);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.hackathon-vote :is(a, button, input, select):focus-visible {
+  outline: 3px solid var(--aga-yellow-dark);
+  outline-offset: 2px;
+}
+
 /* Card on the Events page */
 .hackathon-feature {
   display: flex;
@@ -268,6 +458,11 @@
 }
 
 @media (max-width: 768px) {
+  /* The menu bar is fixed over the top of the page on small screens. */
+  .hackathon-hero--short .hackathon-hero-content {
+    padding-top: 5rem;
+  }
+
   .hackathon-section {
     padding: 3rem 1rem 0;
   }

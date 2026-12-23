@@ -1,3 +1,5 @@
+import { CriterionKey } from "../services/hackathonVoting";
+
 export type HackathonTrainer = {
   name: string;
   brand?: string;
@@ -14,6 +16,7 @@ export type HackathonSession = {
 };
 
 export type JudgingCriterion = {
+  key: CriterionKey;
   name: string;
   weight: number;
   question: string;
@@ -91,26 +94,31 @@ export const hackathonSessions: HackathonSession[] = [
   },
 ];
 
+// The weights must match hackathon_publish() in supabase/hackathon.sql.
 export const judgingCriteria: JudgingCriterion[] = [
   {
+    key: "technical_execution",
     name: "Technical execution",
     weight: 30,
     question:
       "Does the prototype work? Is the AI doing something meaningful, not just decorative?",
   },
   {
+    key: "africa_fit",
     name: "Africa Fit",
     weight: 30,
     question:
       "Is this tool built for the people and context it claims to serve? Would it actually be useful to them?",
   },
   {
+    key: "feasibility",
     name: "Feasibility",
     weight: 25,
     question:
       "Is the scope realistic? Could a small team continue building this after the hackathon?",
   },
   {
+    key: "clarity_of_demo",
     name: "Clarity of demo",
     weight: 15,
     question:

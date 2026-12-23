@@ -30,17 +30,17 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 
 ## 4. Voting page
 
-- [ ] 4.1 Add `src/services/hackathonVoting.ts` using `fetch`, with separate errors for an unrecognised code, closed voting and connection failure; verify each one against the test project
-- [ ] 4.2 Build `src/pages/HackathonVote.tsx` at `/hackathon/vote` with code entry and the not-open and closed messages, and link to it from the hackathon page; verify each voting state and that the link and direct address both work
-- [ ] 4.3 Add the judge ballot with four scores per team, the guiding questions, saved status and remaining teams; verify that saved scores return after re-entering the code, and that a missing or out-of-range score is pointed out with nothing saved for that team
-- [ ] 4.4 Add the audience ballot; verify that changing the choice leaves one vote in the database
-- [ ] 4.5 Handle failed saves; verify with the browser set to offline that entries stay, nothing is reported as saved, and a retry counts once
-- [ ] 4.6 Pass `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the build in `deploy_to_pages.yml`, and document them in the README; verify that the site still builds without them and the voting page says voting is unavailable
+- [x] 4.1 Add `src/services/hackathonVoting.ts` using `fetch`, with separate errors for an unrecognised code, closed voting and connection failure; verify each one against the test project
+- [x] 4.2 Build `src/pages/HackathonVote.tsx` at `/hackathon/vote` with code entry and the not-open and closed messages, and link to it from the hackathon page; verify each voting state and that the link and direct address both work
+- [x] 4.3 Add the judge ballot with four scores per team, the guiding questions, saved status and remaining teams; verify that saved scores return after re-entering the code, and that a missing or out-of-range score is pointed out with nothing saved for that team
+- [x] 4.4 Add the audience ballot; verify that changing the choice leaves one vote in the database
+- [x] 4.5 Handle failed saves; verify with the browser set to offline that entries stay, nothing is reported as saved, and a retry counts once
+- [x] 4.6 Pass `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the build in `deploy_to_pages.yml`, and document them in the README; verify that the site still builds without them and the voting page says voting is unavailable
 
 ## 5. Results and rehearsal
 
-- [ ] 5.1 Show published results on the hackathon page, with the judges' ranking and People's Choice in separate sections; verify that nothing appears before publication
-- [ ] 5.2 Support saved results in `src/constants/hackathonResults.ts`, which take priority over the database; verify that results still appear with the database address removed
+- [x] 5.1 Show published results on the hackathon page, with the judges' ranking and People's Choice in separate sections; verify that nothing appears before publication
+- [x] 5.2 Support saved results in `src/constants/hackathonResults.ts`, which take priority over the database; verify that results still appear with the database address removed
 - [ ] 5.3 Run `npm run typecheck` and `npm run build`, check code entry, both ballots and their saved and error messages by keyboard, with a screen reader and at 375 pixels, open the pull request, and verify the voting page on the live site after it is merged
 - [ ] 5.4 Rehearse on the live site by the evening of December 26 with at least two judge codes, three audience codes and three teams named "TEST 1" to "TEST 3", from code entry to published results; verify the totals by hand, then reset straight away
 - [ ] 5.5 Confirm the reset and print paper score sheets as a backup; verify that no teams, codes, votes or results remain, the state is exactly `not_open`, and the live page shows no results

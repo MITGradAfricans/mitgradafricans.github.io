@@ -46,9 +46,13 @@ This repo uses Vite’s `import.meta.env` conventions. Add secrets locally in `.
 
 ```bash
 VITE_GOOGLE_API_KEY=your-browser-api-key
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-The key should:
+The two Supabase values connect the hackathon voting page to its database. Both are public. Never use the Supabase secret key here, because everything named `VITE_` ends up in the public site. For the live site, they are set as repository variables under Settings → Secrets and variables → Actions → Variables. Without them the site still works, and the voting page says that voting is unavailable.
+
+The Google key should:
 
 - Be restricted to the `Google Calendar API`.
 - Accept only your production origins (`https://aga.mit.edu`, `https://mitgradafricans.github.io`) plus any dev ports (e.g. `http://localhost:5173`).
@@ -95,6 +99,7 @@ The React app is the source of truth for all pages. Legacy `.html` paths are red
 - Team members list (name, role, dept, country, links, photo): `src/constants/teamMembers.ts`
 - Events (upcoming cards + embedded calendar): `src/pages/Events.tsx`
 - Hackathon details, trainers, judging criteria and registration link: `src/constants/hackathon.ts` (layout in `src/pages/Hackathon.tsx`)
+- Hackathon voting page: `src/pages/HackathonVote.tsx`; results to keep after the event: `src/constants/hackathonResults.ts`
 - Resources cards: `src/pages/Resources.tsx`
 - FAQ items and form links: `src/pages/Faq.tsx`
 - Navbar labels/links: `src/components/Navbar.tsx`

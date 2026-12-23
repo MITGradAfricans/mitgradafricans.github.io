@@ -1,0 +1,166 @@
+import Footer from "../components/Footer";
+import HeroSection from "../components/HeroSection";
+import {
+  getRegistrationState,
+  hackathon,
+  hackathonSessions,
+  hackathonTrainers,
+  judgingCriteria,
+} from "../constants/hackathon";
+
+function Registration() {
+  const state = getRegistrationState();
+
+  if (state === "closed") {
+    return (
+      <p className="hackathon-registration-note">
+        This event has ended. Thank you to everyone who took part.
+      </p>
+    );
+  }
+
+  if (state === "comingSoon") {
+    return (
+      <p className="hackathon-registration-note">
+        Registration details are coming soon. Only {hackathon.spots} spots are
+        available.
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <a
+        href={hackathon.registrationUrl}
+        className="btn hackathon-register"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Register for the hackathon
+      </a>
+      <p className="hackathon-registration-note">
+        Only {hackathon.spots} spots available. The form opens in a new tab.
+      </p>
+    </>
+  );
+}
+
+function Hackathon() {
+  return (
+    <div className="hackathon-page">
+      <HeroSection
+        sectionClassName="hackathon-hero"
+        contentClassName="hackathon-hero-content"
+      >
+        <p className="hackathon-eyebrow">
+          {hackathon.dates} · {hackathon.city}
+        </p>
+        <h2 className="hero-headline">
+          Agritech &amp; <span className="hackathon-highlight">AI</span>{" "}
+          Hackathon
+        </h2>
+        <p className="hackathon-tagline">{hackathon.tagline}</p>
+        <Registration />
+        <p className="hackathon-partners">
+          {hackathon.partners[0]} in partnership with {hackathon.partners[1]}
+        </p>
+      </HeroSection>
+      <div className="hackathon-stripe" aria-hidden="true" />
+
+      <section className="hackathon-section" aria-labelledby="hackathon-details">
+        <h2 id="hackathon-details">Event Details</h2>
+        <dl className="hackathon-facts">
+          <div>
+            <dt>
+              <i className="fas fa-calendar-alt" aria-hidden="true"></i> Dates
+            </dt>
+            <dd>{hackathon.dates}</dd>
+          </div>
+          <div>
+            <dt>
+              <i className="fas fa-clock" aria-hidden="true"></i> Hours
+            </dt>
+            <dd>
+              {hackathon.hours}
+              <span>{hackathon.timeZoneLabel}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <i className="fas fa-map-marker-alt" aria-hidden="true"></i> Venue
+            </dt>
+            <dd>{hackathon.venue}</dd>
+          </div>
+          <div>
+            <dt>
+              <i className="fas fa-users" aria-hidden="true"></i> Places
+            </dt>
+            <dd>Only {hackathon.spots} spots</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="hackathon-section" aria-labelledby="hackathon-trainers">
+        <h2 id="hackathon-trainers">Our Trainers</h2>
+        <ul className="hackathon-trainers">
+          {hackathonTrainers.map(({ name, brand, expertise, photo }) => (
+            <li key={name}>
+              {photo ? (
+                <img src={photo} alt={`Portrait of ${name}`} />
+              ) : (
+                <div className="hackathon-photo-placeholder" aria-hidden="true">
+                  {name.charAt(0)}
+                </div>
+              )}
+              <h3>
+                {name}
+                {brand && <span> · {brand}</span>}
+              </h3>
+              <p>{expertise}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="hackathon-section" aria-labelledby="hackathon-program">
+        <div className="hackathon-program">
+          <h2 id="hackathon-program">Training Program</h2>
+          <p>
+            Training sessions in the morning, {hackathon.trainingHours},{" "}
+            {hackathon.timeZoneLabel}
+          </p>
+          <ol>
+            {hackathonSessions.map(({ time, topic, trainers, icon }) => (
+              <li key={topic}>
+                <i className={`fas ${icon}`} aria-hidden="true"></i>
+                <span>{time}</span>
+                <h3>{topic}</h3>
+                <span>with {trainers}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="hackathon-section" aria-labelledby="hackathon-judging">
+        <h2 id="hackathon-judging">Judging Criteria</h2>
+        <ul className="hackathon-criteria">
+          {judgingCriteria.map(({ name, weight, question }) => (
+            <li key={name}>
+              <strong className="hackathon-weight">{weight}%</strong>
+              <div>
+                <h3>{name}</h3>
+                <p>{question}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="hackathon-slogan">{hackathon.slogan}</p>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
+
+export default Hackathon;

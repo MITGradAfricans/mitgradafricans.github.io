@@ -1,0 +1,52 @@
+# Tasks
+
+Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
+
+## 1. Content from organisers
+
+- [ ] 1.1 Get a working registration link and confirm it opens the form in a private browser window. The flyer's link and QR code returned 404 on December 23, 2026, so also tell organisers to correct the flyer
+- [ ] 1.2 Get each trainer's agreement to publish their name and photo, plus the original photos. Record who agreed in the pull request; anyone who hasn't gets the placeholder
+- [ ] 1.3 Get the Wonder Burundi Initiatives logo file with permission to use it, and confirm the spelling of all names with organisers
+
+## 2. Event page
+
+- [x] 2.1 Add `src/constants/hackathon.ts` with the event details, trainers, sessions, criteria and an optional registration link; verify every value against the hackathon-page spec and that the weights add up to 100
+- [ ] 2.2 Add approved photos and logos under `src/assets/images/hackathon/`; verify that each file is under 300 KB
+- [x] 2.3 Build `src/pages/Hackathon.tsx` with its own hero and footer and the route `/hackathon`; verify that opening and reloading `/#/hackathon` shows every section in the spec
+- [x] 2.4 Add registration behavior; verify all three states by testing with a link, without a link, and with the clock set past 5:00 PM Bujumbura time on December 27
+- [x] 2.5 Add `styles/hackathon.css`, imported above `responsive.css`; verify there is no sideways scrolling at 375, 800 and 1280 pixels
+- [x] 2.6 Add a feature card to the top of `src/pages/Events.tsx`; verify that it opens the hackathon page and still shows when calendar events fail to load
+- [x] 2.7 Update the README's content guide with the new page and constants file; verify that the paths exist
+- [ ] 2.8 Run `npm run typecheck` and `npm run build`, check the page by keyboard and with a screen reader, open the pull request, and verify the page on the live site after it is merged
+
+## 3. Voting database
+
+- [ ] 3.1 Create the Supabase project under an AGA account and give dashboard access to two organisers who are not judges; verify that both can sign in
+- [ ] 3.2 Write `supabase/hackathon.sql` with the tables, constraints, row-level security and revoked default permissions; verify that it runs without errors on the empty project
+- [ ] 3.3 Add the four public functions and the organiser functions from the design; verify with `supabase/hackathon_test.sql`, which runs in a transaction that is rolled back
+- [ ] 3.4 Cover these cases in the test file and verify that all pass: the 81-point worked example, invalid scores, an audience code submitting scores, a lower-case code with spaces, cancelled and replaced codes with saved votes, a repeated vote, votes before opening and after closing, reopening, every refused state change, team changes after opening, tied teams, tied and empty audience votes, audience votes leaving judge ranks unchanged, publishing while open, with missing scores or with fewer than two judges, changes after publication, the exact fields in the results, results before publication, and reset
+- [ ] 3.5 Verify the permissions over HTTP using only the public key: all tables and organiser functions are refused, and the four public functions respond
+- [ ] 3.6 Write `docs/hackathon-voting.md` with the organiser steps for adding teams, creating, replacing and cancelling codes, printing slips with the voting address and a "take a photo of this code" note, opening, checking progress, closing, reopening and publishing; verify by having someone else follow it from start to finish
+
+## 4. Voting page
+
+- [ ] 4.1 Add `src/services/hackathonVoting.ts` using `fetch`, with separate errors for an unrecognised code, closed voting and connection failure; verify each one against the test project
+- [ ] 4.2 Build `src/pages/HackathonVote.tsx` at `/hackathon/vote` with code entry and the not-open and closed messages, and link to it from the hackathon page; verify each voting state and that the link and direct address both work
+- [ ] 4.3 Add the judge ballot with four scores per team, the guiding questions, saved status and remaining teams; verify that saved scores return after re-entering the code, and that a missing or out-of-range score is pointed out with nothing saved for that team
+- [ ] 4.4 Add the audience ballot; verify that changing the choice leaves one vote in the database
+- [ ] 4.5 Handle failed saves; verify with the browser set to offline that entries stay, nothing is reported as saved, and a retry counts once
+- [ ] 4.6 Pass `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the build in `deploy_to_pages.yml`, and document them in the README; verify that the site still builds without them and the voting page says voting is unavailable
+
+## 5. Results and rehearsal
+
+- [ ] 5.1 Show published results on the hackathon page, with the judges' ranking and People's Choice in separate sections; verify that nothing appears before publication
+- [ ] 5.2 Support saved results in `src/constants/hackathonResults.ts`, which take priority over the database; verify that results still appear with the database address removed
+- [ ] 5.3 Run `npm run typecheck` and `npm run build`, check code entry, both ballots and their saved and error messages by keyboard, with a screen reader and at 375 pixels, open the pull request, and verify the voting page on the live site after it is merged
+- [ ] 5.4 Rehearse on the live site by the evening of December 26 with at least two judge codes, three audience codes and three teams named "TEST 1" to "TEST 3", from code entry to published results; verify the totals by hand, then reset straight away
+- [ ] 5.5 Confirm the reset and print paper score sheets as a backup; verify that no teams, codes, votes or results remain, the state is exactly `not_open`, and the live page shows no results
+
+## Workflow follow-up
+
+- After the event, save the published results into `src/constants/hackathonResults.ts` through a new pull request.
+- Export a backup for organisers, then delete the voter and vote records.
+- Archive this change once the results are saved.

@@ -5,6 +5,8 @@ import HeroSection from "../components/HeroSection";
 import heroImage from "../assets/images/hero-dome.webp";
 import EventCard, { UpcomingEvent } from "../components/EventCard";
 import { fetchUpcomingEvents } from "../services/googleCalendar";
+import { hackathon } from "../constants/hackathon";
+import { Link } from "react-router-dom";
 
 function Events() {
   const [upcomingEvents, setUpcomingEvents] = useState<UpcomingEvent[]>([]);
@@ -54,6 +56,19 @@ function Events() {
                 workshops, and networking opportunities that bring our community
                 together.
               </p>
+            </div>
+
+            <div className="hackathon-feature">
+              <div>
+                <p className="hackathon-eyebrow">
+                  {hackathon.dates} · {hackathon.city}
+                </p>
+                <h2>{hackathon.name}</h2>
+                <p>{hackathon.tagline}</p>
+              </div>
+              <Link to="/hackathon" className="btn">
+                See the hackathon
+              </Link>
             </div>
 
             <div className="upcoming-events-section">

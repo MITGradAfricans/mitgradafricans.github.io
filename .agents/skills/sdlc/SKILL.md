@@ -5,7 +5,7 @@ description: How to take a change to the AGA website from idea to live site - pl
 
 # Shipping a change to the AGA website
 
-Every push to `master` deploys straight to https://aga.mit.edu. There is no staging site, no automated test suite and no branch protection, so the checks below are the only thing between a mistake and the live site.
+Every push to `master` deploys straight to https://aga.mit.edu. There is no staging site, no automated test suite and no branch protection. The only automatic gate is the GitGuardian scan for leaked secrets, so the checks below are what stops every other kind of mistake.
 
 ## The one fixed rule
 
@@ -13,7 +13,7 @@ Every change reaches `master` through a new branch and a new pull request. That 
 
 ## Bypassing steps
 
-Maintainers can skip the proposal, the checks and the review. A maintainer is anyone with write access to this repo. No one else's permission is needed, and you can merge your own PR. The new branch and new PR always stay.
+Maintainers can skip the proposal, the checks and the review. A maintainer is anyone with write access to this repo. No one else's permission is needed, and you can merge your own PR. The new branch, the new PR and the GitGuardian scan always stay.
 
 To bypass, say which steps you are skipping, for example "bypass review and merge" or "bypass everything". "Everything" means the proposal, the checks and the review. Then:
 
@@ -120,6 +120,16 @@ Ask someone other than the author to review. The reviewer checks that:
 - for larger changes, the code matches the agreed proposal
 
 GitHub does not enforce review here, so waiting for it is a team habit that a maintainer can bypass. A coding agent must not merge unless a maintainer asks it to.
+
+### GitGuardian scan
+
+GitGuardian scans every commit in the PR for leaked secrets, and scans again before each deploy. The deploy does not run if the scan fails. Don't merge until **GitGuardian scan** is green, and don't remove or weaken the scan to get a change through.
+
+If it finds something:
+
+- **A real secret:** revoke or replace it first, because this repo is public and the secret is already exposed. Deleting it in a later commit is not enough, since every commit is scanned. Move the clean changes to a new branch and open a new PR.
+- **A false alarm:** run `ggshield secret ignore <secret-sha> --name "<why it is safe>"` with the SHA from the scan log, and commit the resulting `.gitguardian.yaml`. The reviewer must agree that it is safe.
+- **An error about the API key:** the `GITGUARDIAN_API_KEY` Actions secret is missing or expired. A maintainer adds a new GitGuardian token with the `scan` scope.
 
 ## 7. Release
 

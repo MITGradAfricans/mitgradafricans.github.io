@@ -1,0 +1,44 @@
+name: GitGuardian
+
+# Runs on every pull request, and again before every deploy
+# (deploy_to_pages.yml calls this file and waits for it to pass).
+on:
+  pull_request:
+  workflow_call:
+    secrets:
+      GITGUARDIAN_API_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: GitGuardian scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # every commit in the change is scanned, not just the last
+          persist-credentials: false
+
+      - name: Check that the API key is set
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+        run: |
+          if [ -z "$GITGUARDIAN_API_KEY" ]; then
+            echo "::error::Add a GITGUARDIAN_API_KEY repository secret (GitGuardian personal access token with the 'scan' scope)."
+            exit 1
+          fi
+
+      - name: Scan commits for secrets
+        uses: GitGuardian/ggshield-action@60b8b0ad58c307757756e0aa127e23170ef73c2f # v1.57.0
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          # On a push, scan everything since the previous tip of the branch.
+          GITHUB_PUSH_BEFORE_SHA: ${{ github.event.before }}
+          GITHUB_PUSH_BASE_SHA: ${{ github.event.before }}

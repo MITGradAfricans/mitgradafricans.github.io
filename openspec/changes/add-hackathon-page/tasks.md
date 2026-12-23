@@ -22,10 +22,10 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 ## 3. Voting database
 
 - [ ] 3.1 Create the Supabase project under an AGA account and give dashboard access to two organisers who are not judges; verify that both can sign in
-- [ ] 3.2 Write `supabase/hackathon.sql` with the tables, constraints, row-level security and revoked default permissions; verify that it runs without errors on the empty project
+- [x] 3.2 Write `supabase/hackathon.sql` with the tables, constraints, row-level security and revoked default permissions; verify that it runs without errors on the empty project
 - [x] 3.3 Add the four public functions and the organiser functions from the design; verify with `supabase/hackathon_test.sql`, which runs in a transaction that is rolled back
 - [x] 3.4 Cover these cases in the test file and verify that all pass: the 81-point worked example, invalid scores, an audience code submitting scores, a lower-case code with spaces, cancelled and replaced codes with saved votes, a repeated vote, votes before opening and after closing, reopening, every refused state change, team changes after opening, tied teams, tied and empty audience votes, audience votes leaving judge ranks unchanged, publishing while open, with missing scores or with fewer than two judges, changes after publication, the exact fields in the results, results before publication, and reset
-- [ ] 3.5 Verify the permissions over HTTP using only the public key: all tables and organiser functions are refused, and the four public functions respond
+- [x] 3.5 Verify the permissions over HTTP using only the public key: all tables and organiser functions are refused, and the four public functions respond
 - [ ] 3.6 Write `docs/hackathon-voting.md` with the organiser steps for adding teams, creating, replacing and cancelling codes, printing slips with the voting address and a "take a photo of this code" note, opening, checking progress, closing, reopening and publishing; verify by having someone else follow it from start to finish
 
 ## 4. Voting page

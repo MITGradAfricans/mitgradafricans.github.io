@@ -54,6 +54,21 @@ The page SHALL list the training sessions in order, each with its time, topic an
 - **WHEN** a visitor views the training program
 - **THEN** they see the four sessions in time order, each with its topic and trainers
 
+### Requirement: Training sessions on Teams
+A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (09:00–10:00 AM) and IoT (10:00–11:00 AM), Bujumbura time.
+
+#### Scenario: Visitor joins a training session
+- **WHEN** a visitor selects the Teams link of a training session
+- **THEN** that session's own Teams event opens in a new tab
+
+#### Scenario: One session is over
+- **WHEN** a visitor opens the page after the AI session ends and before the IoT session ends
+- **THEN** the AI link is gone and the IoT link is still shown
+
+#### Scenario: Session without a Teams event
+- **WHEN** a training session has no Teams event
+- **THEN** the session is listed without a link
+
 ### Requirement: Online session
 The page SHALL link to the Teams event for the online session on December 26, 2026, 12:30–1:00 PM Bujumbura time. It SHALL describe the event as one online session.
 

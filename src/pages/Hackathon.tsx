@@ -8,7 +8,7 @@ import {
   hackathon,
   hackathonSessions,
   hackathonTrainers,
-  hasEventEnded,
+  hasEnded,
   judgingCriteria,
   onlineSession,
 } from "../constants/hackathon";
@@ -18,7 +18,7 @@ import { fetchResults, isVotingConfigured } from "../services/hackathonVoting";
 function RegistrationNote() {
   return (
     <p className="hackathon-registration-note">
-      {hasEventEnded()
+      {hasEnded(hackathon.endsAt)
         ? "This event has ended. Thank you to everyone who took part."
         : `Registration is closed. All ${hackathon.spots} spots are filled.`}
     </p>
@@ -127,19 +127,32 @@ function Hackathon() {
           <h2 id="hackathon-program">Training Program</h2>
           <p>
             Training sessions in the morning, {hackathon.trainingHours},{" "}
-            {hackathon.timeZoneLabel}
+            {hackathon.timeZoneLabel}.
+            {!hasEnded(onlineSession.endsAt) &&
+              " Teams links are for Saturday, December 26."}
           </p>
           <ol>
-            {hackathonSessions.map(({ time, topic, trainers, icon }) => (
+            {hackathonSessions.map(({ time, topic, trainers, icon, online }) => (
               <li key={topic}>
                 <i className={`fas ${icon}`} aria-hidden="true"></i>
                 <span>{time}</span>
                 <h3>{topic}</h3>
                 <span>with {trainers}</span>
+                {online && !hasEnded(online.endsAt) && (
+                  <a
+                    href={online.url}
+                    className="btn hackathon-register hackathon-join"
+                    aria-label={`Join on Teams: ${topic}, Saturday, December 26`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Join on Teams
+                  </a>
+                )}
               </li>
             ))}
           </ol>
-          {Date.now() < new Date(onlineSession.endsAt).getTime() && (
+          {!hasEnded(onlineSession.endsAt) && (
             <div className="hackathon-online">
               <div>
                 <h3>Online session: {onlineSession.title}</h3>

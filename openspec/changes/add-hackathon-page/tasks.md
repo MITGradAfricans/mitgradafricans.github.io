@@ -56,7 +56,8 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 6.7 Show the online session with its Teams link under the training program; verify that the link opens the event without signing in, the block fits at 320, 375, 800 and 1280 pixels, and it disappears after the session ends
 - [x] 6.8 Run `npm run typecheck` and `npm run build`, open the pull request, and verify the page on the live site after it is merged
 - [x] 6.9 Use the Teams event as the main registration link and say what it opens; verify the button, the closed message after the session, the ended message after the event, and the live site after the pull request is merged
-- [ ] 6.10 Remove the registration link now that all 30 spots are filled, and say registration is closed; verify that no registration link remains, the online session link still works, and the live site after the pull request is merged
+- [x] 6.10 Remove the registration link now that all 30 spots are filled, and say registration is closed; verify that no registration link remains, the online session link still works, and the live site after the pull request is merged
+- [ ] 6.11 Add the Teams links for the AI and IoT training sessions; verify that each opens its own event without signing in, each disappears when its session ends, and the page fits at 320, 375, 800 and 1280 pixels, then check the live site after the pull request is merged
 
 ## Workflow follow-up
 

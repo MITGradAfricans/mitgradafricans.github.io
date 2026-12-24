@@ -55,7 +55,7 @@ The page SHALL list the training sessions in order, each with its time, topic an
 - **THEN** they see the four sessions in time order, each with its topic and trainers
 
 ### Requirement: Training sessions on Teams
-A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (09:00–10:00 AM) and IoT (10:00–11:00 AM), Bujumbura time.
+A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (09:00–10:00 AM), IoT (10:00–11:00 AM) and Entrepreneurship (11:00 AM–12:00 PM), Bujumbura time.
 
 #### Scenario: Visitor joins a training session
 - **WHEN** a visitor selects the Teams link of a training session

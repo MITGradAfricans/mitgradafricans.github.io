@@ -102,6 +102,16 @@ export const hackathonSessions: HackathonSession[] = [
   },
 ];
 
+/** One online session on Teams. This is not registration for the hackathon. */
+export const onlineSession = {
+  title: "Questions, recap and moving into teams",
+  titleFr: "Questions, synthèse et transition vers le travail en équipes",
+  when: "Saturday, December 26, 12:30 PM – 1:00 PM",
+  /** The block disappears from the page after this time. */
+  endsAt: "2026-12-26T13:00:00+02:00",
+  url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
+};
+
 // The weights must match hackathon_publish() in supabase/hackathon.sql.
 export const judgingCriteria: JudgingCriterion[] = [
   {

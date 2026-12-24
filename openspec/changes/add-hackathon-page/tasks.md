@@ -51,7 +51,10 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 6.2 Change "Jitimay Joshua" to "Josué Jitimay" and "Joshua & Dally" to "Josué & Dally" in `src/constants/hackathon.ts`; verify that "Joshua" no longer appears on the page
 - [x] 6.3 Show the Wonder Burundi Initiatives logo beside the partnership line in `src/pages/Hackathon.tsx`, with styles in `styles/hackathon.css`; verify at 320, 375, 800 and 1280 pixels that it is whole and nothing scrolls sideways
 - [x] 6.4 Run `npm run typecheck` and `npm run build`, open a pull request that records who agreed to their photo, and verify the page on the live site after it is merged
-- [ ] 6.5 Add Hori's photo in the same way; verify that all four cards show the right photo, and check the live site after the pull request is merged
+- [x] 6.5 Add Hori's photo in the same way; verify that all four cards show the right photo, and check the live site after the pull request is merged
+- [x] 6.6 Replace the backgrounds of Dally's and Hori's photos with plain white; verify that hair, ears and clothing are intact with no leftover background, the faces are unchanged, and the photos still stand out from the page
+- [x] 6.7 Show the online session with its Teams link under the training program; verify that the link opens the event without signing in, the block fits at 320, 375, 800 and 1280 pixels, and it disappears after the session ends
+- [ ] 6.8 Run `npm run typecheck` and `npm run build`, open the pull request, and verify the page on the live site after it is merged
 
 ## Workflow follow-up
 

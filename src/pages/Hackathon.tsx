@@ -10,6 +10,7 @@ import {
   hackathonSessions,
   hackathonTrainers,
   judgingCriteria,
+  onlineSession,
 } from "../constants/hackathon";
 import { savedResults } from "../constants/hackathonResults";
 import { fetchResults, isVotingConfigured } from "../services/hackathonVoting";
@@ -165,6 +166,26 @@ function Hackathon() {
               </li>
             ))}
           </ol>
+          {Date.now() < new Date(onlineSession.endsAt).getTime() && (
+            <div className="hackathon-online">
+              <div>
+                <h3>Online session: {onlineSession.title}</h3>
+                <p lang="fr">{onlineSession.titleFr}</p>
+                <p>
+                  {onlineSession.when}, {hackathon.timeZoneLabel}. Open to
+                  everyone.
+                </p>
+              </div>
+              <a
+                href={onlineSession.url}
+                className="btn hackathon-register"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Join on Teams
+              </a>
+            </div>
+          )}
         </div>
       </section>
 

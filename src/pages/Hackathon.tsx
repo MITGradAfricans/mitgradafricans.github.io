@@ -5,62 +5,23 @@ import Footer from "../components/Footer";
 import HackathonResultsSection from "../components/HackathonResultsSection";
 import HeroSection from "../components/HeroSection";
 import {
-  getRegistrationState,
   hackathon,
   hackathonSessions,
   hackathonTrainers,
+  hasEventEnded,
   judgingCriteria,
   onlineSession,
 } from "../constants/hackathon";
 import { savedResults } from "../constants/hackathonResults";
 import { fetchResults, isVotingConfigured } from "../services/hackathonVoting";
 
-function Registration() {
-  const state = getRegistrationState();
-
-  if (state === "eventEnded") {
-    return (
-      <p className="hackathon-registration-note">
-        This event has ended. Thank you to everyone who took part.
-      </p>
-    );
-  }
-
-  if (state === "comingSoon") {
-    return (
-      <p className="hackathon-registration-note">
-        Registration details are coming soon. Only {hackathon.spots} spots are
-        available.
-      </p>
-    );
-  }
-
-  if (state === "registrationClosed") {
-    return (
-      <p className="hackathon-registration-note">
-        Online registration has closed. The hackathon runs until 5:00 PM on
-        December 27.
-      </p>
-    );
-  }
-
+function RegistrationNote() {
   return (
-    <>
-      <a
-        href={hackathon.registrationUrl}
-        className="btn hackathon-register"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Register for the hackathon
-      </a>
-      <p className="hackathon-registration-note">
-        Only {hackathon.spots} spots available.
-      </p>
-      <p className="hackathon-registration-detail">
-        {hackathon.registrationNote}
-      </p>
-    </>
+    <p className="hackathon-registration-note">
+      {hasEventEnded()
+        ? "This event has ended. Thank you to everyone who took part."
+        : `Registration is closed. All ${hackathon.spots} spots are filled.`}
+    </p>
   );
 }
 
@@ -94,7 +55,7 @@ function Hackathon() {
           Hackathon
         </h2>
         <p className="hackathon-tagline">{hackathon.tagline}</p>
-        <Registration />
+        <RegistrationNote />
         <div className="hackathon-partners">
           <img src={wonderBurundiLogo} alt="" width={857} height={432} />
           <p>
@@ -134,7 +95,7 @@ function Hackathon() {
             <dt>
               <i className="fas fa-users" aria-hidden="true"></i> Places
             </dt>
-            <dd>Only {hackathon.spots} spots</dd>
+            <dd>{hackathon.spots} spots, all filled</dd>
           </div>
         </dl>
       </section>

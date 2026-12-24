@@ -97,7 +97,7 @@ A sixth navbar link makes labels wrap at around 800 pixels wide. The event is al
 
 ### 8. Content in one constants file
 
-Trainers, sessions, criteria and the registration link live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The registration link can be empty, which shows the "coming soon" message. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
+Trainers, sessions, criteria and the online session link live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
 
 ### 9. Images are prepared before they are added
 

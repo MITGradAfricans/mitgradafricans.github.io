@@ -98,7 +98,7 @@ The React app is the source of truth for all pages. Legacy `.html` paths are red
 - About (pillars copy & images): `src/pages/About.tsx`
 - Team members list (name, role, dept, country, links, photo): `src/constants/teamMembers.ts`
 - Events (upcoming cards + embedded calendar): `src/pages/Events.tsx`
-- Hackathon details, trainers, judging criteria and registration link: `src/constants/hackathon.ts` (layout in `src/pages/Hackathon.tsx`)
+- Hackathon details, trainers, judging criteria and online session link: `src/constants/hackathon.ts` (layout in `src/pages/Hackathon.tsx`)
 - Hackathon voting page: `src/pages/HackathonVote.tsx`; results to keep after the event: `src/constants/hackathonResults.ts`
 - Resources cards: `src/pages/Resources.tsx`
 - FAQ items and form links: `src/pages/Faq.tsx`

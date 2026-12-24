@@ -77,27 +77,15 @@ The page SHALL show the four judging criteria with their weights and guiding que
   - Clarity of demo (15%): Can a non-technical judge understand what the tool does and why it matters in under two minutes?
 
 ### Requirement: Registration
-Until registration closes, the page SHALL offer the registration link chosen by the organisers, and SHALL say what the link opens. The page MUST NOT show a link that is known not to work.
+All 30 spots are filled. The page SHALL say that registration is closed and MUST NOT offer a way to register.
 
-#### Scenario: Registration is available
-- **WHEN** a visitor selects the registration link before registration closes
-- **THEN** the organisers' Teams event opens in a new tab
-
-#### Scenario: Visitor reads what the link opens
-- **WHEN** a visitor sees the registration link
-- **THEN** the text beside it says that it opens the Teams page for the online session on December 26, 12:30–1:00 PM Bujumbura time
-
-#### Scenario: The online session is over but the event is not
-- **WHEN** a visitor opens the page after 1:00 PM on December 26 and before 5:00 PM on December 27, Bujumbura time
-- **THEN** the page says online registration has closed and shows no link
-
-#### Scenario: No working form
-- **WHEN** organisers have not supplied a working registration link
-- **THEN** the page says registration details are coming soon and shows no link
+#### Scenario: Visitor looks for registration
+- **WHEN** a visitor opens the page before the event ends
+- **THEN** it says registration is closed and all 30 spots are filled, with no registration link
 
 #### Scenario: Event is over
 - **WHEN** a visitor opens the page after 5:00 PM Bujumbura time on December 27, 2026
-- **THEN** the page no longer invites them to register
+- **THEN** the page says the event has ended
 
 ### Requirement: Finding the page
 The Events page SHALL link to the hackathon page, and the hackathon page SHALL have an address that can be shared directly.

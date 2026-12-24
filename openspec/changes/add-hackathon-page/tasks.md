@@ -55,7 +55,8 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 6.6 Replace the backgrounds of Dally's and Hori's photos with plain white; verify that hair, ears and clothing are intact with no leftover background, the faces are unchanged, and the photos still stand out from the page
 - [x] 6.7 Show the online session with its Teams link under the training program; verify that the link opens the event without signing in, the block fits at 320, 375, 800 and 1280 pixels, and it disappears after the session ends
 - [x] 6.8 Run `npm run typecheck` and `npm run build`, open the pull request, and verify the page on the live site after it is merged
-- [ ] 6.9 Use the Teams event as the main registration link and say what it opens; verify the button, the closed message after the session, the ended message after the event, and the live site after the pull request is merged
+- [x] 6.9 Use the Teams event as the main registration link and say what it opens; verify the button, the closed message after the session, the ended message after the event, and the live site after the pull request is merged
+- [ ] 6.10 Remove the registration link now that all 30 spots are filled, and say registration is closed; verify that no registration link remains, the online session link still works, and the live site after the pull request is merged
 
 ## Workflow follow-up
 

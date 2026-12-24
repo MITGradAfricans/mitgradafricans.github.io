@@ -26,13 +26,7 @@ export type JudgingCriterion = {
   question: string;
 };
 
-export type RegistrationState =
-  | "open"
-  | "comingSoon"
-  | "registrationClosed"
-  | "eventEnded";
-
-/** One online session on Teams. Organisers also use it for hackathon registration. */
+/** One online session on Teams. */
 export const onlineSession = {
   title: "Questions, recap and moving into teams",
   titleFr: "Questions, synthèse et transition vers le travail en équipes",
@@ -57,17 +51,6 @@ export const hackathon = {
   partners: ["Wonder Burundi Initiatives", "MIT AGA"],
   /** 5:00 PM in Bujumbura on the last day. */
   endsAt: "2026-12-27T17:00:00+02:00",
-  /**
-   * The main registration link. Leave empty to show "coming soon". Organisers
-   * chose the Teams event for the online session, which stops being useful when
-   * that session ends. For a different link, update `registrationClosesAt` too.
-   * Open the link in a private window before adding it: the one printed on the
-   * first flyer (forms.gle/Uwp7DUUnRWaQ7JKf9) does not work.
-   */
-  registrationUrl: onlineSession.url,
-  registrationNote:
-    "Opens the Teams page for our online session on Saturday, December 26, 12:30 PM – 1:00 PM, Bujumbura time.",
-  registrationClosesAt: onlineSession.endsAt,
 };
 
 export const hackathonTrainers: HackathonTrainer[] = [
@@ -153,14 +136,6 @@ export const judgingCriteria: JudgingCriterion[] = [
   },
 ];
 
-export function getRegistrationState(now = new Date()): RegistrationState {
-  if (now.getTime() >= new Date(hackathon.endsAt).getTime()) {
-    return "eventEnded";
-  }
-  if (!hackathon.registrationUrl) {
-    return "comingSoon";
-  }
-  return now.getTime() < new Date(hackathon.registrationClosesAt).getTime()
-    ? "open"
-    : "registrationClosed";
+export function hasEventEnded(now = new Date()): boolean {
+  return now.getTime() >= new Date(hackathon.endsAt).getTime();
 }

@@ -73,11 +73,6 @@
   font-weight: 600;
 }
 
-.hackathon-registration-detail {
-  max-width: 38rem;
-  margin-top: -0.75rem;
-}
-
 .hackathon-partners {
   display: flex;
   flex-wrap: wrap;

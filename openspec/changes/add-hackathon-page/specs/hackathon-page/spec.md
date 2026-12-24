@@ -54,6 +54,17 @@ The page SHALL list the training sessions in order, each with its time, topic an
 - **WHEN** a visitor views the training program
 - **THEN** they see the four sessions in time order, each with its topic and trainers
 
+### Requirement: Online session
+The page SHALL link to the Teams event for the online session on December 26, 2026, 12:30–1:00 PM Bujumbura time. It SHALL describe the link as one online session, not as registration for the hackathon.
+
+#### Scenario: Visitor joins the online session
+- **WHEN** a visitor views the training program before the session ends
+- **THEN** they see the session's title, date and time, and a link that opens the Teams event in a new tab
+
+#### Scenario: Session is over
+- **WHEN** a visitor opens the page after 1:00 PM Bujumbura time on December 26, 2026
+- **THEN** the online session is no longer shown
+
 ### Requirement: Judging criteria
 The page SHALL show the four judging criteria with their weights and guiding questions: Technical execution 30%, Africa Fit 30%, Feasibility 25% and Clarity of demo 15%.
 

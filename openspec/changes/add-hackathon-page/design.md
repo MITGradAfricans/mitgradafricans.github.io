@@ -101,7 +101,7 @@ Trainers, sessions, criteria and the registration link live in `src/constants/ha
 
 ### 9. Images are prepared before they are added
 
-The trainer card shows a centered square, which would cut off the top of the head in a tall photo. Each photo is therefore cropped to a square around the face, resized to at most 640 pixels, and saved without metadata. Photos are only cropped and resized, never retouched.
+The trainer card shows a centered square, which would cut off the top of the head in a tall photo. Each photo is therefore cropped to a square around the face, resized to at most 640 pixels, and saved without metadata. At the organisers' request, the backgrounds of Dally's and Hori's photos are replaced with plain white. The people themselves are never retouched.
 
 - **Josué Jitimay:** the portrait from the trainer's portfolio (https://portfolio-steel-one-91.vercel.app/). It is copied into the repo, because a link to the image would break if the portfolio changed. The card does not link to the portfolio.
 - **Carmel, Dally and Hori:** the photos supplied by the organisers.

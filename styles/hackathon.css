@@ -210,6 +210,21 @@
   font-size: 1.5rem;
 }
 
+.hackathon-online {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.hackathon-online [lang="fr"] {
+  font-style: italic;
+}
+
 .hackathon-program h3 {
   color: var(--white);
 }

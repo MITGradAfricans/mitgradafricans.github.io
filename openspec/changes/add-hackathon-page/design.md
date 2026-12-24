@@ -99,6 +99,16 @@ A sixth navbar link makes labels wrap at around 800 pixels wide. The event is al
 
 Trainers, sessions, criteria and the registration link live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The registration link can be empty, which shows the "coming soon" message. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
 
+### 9. Images are prepared before they are added
+
+The trainer card shows a centered square, which would cut off the top of the head in a tall photo. Each photo is therefore cropped to a square around the face, resized to at most 640 pixels, and saved without metadata. Photos are only cropped and resized, never retouched.
+
+- **Josué Jitimay:** the portrait from the trainer's portfolio (https://portfolio-steel-one-91.vercel.app/). It is copied into the repo, because a link to the image would break if the portfolio changed. The card does not link to the portfolio.
+- **Carmel and Dally:** the photos supplied by the organisers.
+- **Hori:** no photo yet, so the card keeps the letter placeholder.
+
+The logo has white lettering on its own teal background, so it keeps that background and is shown as a rounded tile in the hero, beside the partnership line. The text already names the partner, so the image has empty alternative text to stop screen readers saying the name twice.
+
 ## Risks / Trade-offs
 
 - **Voting is not ready in time** → The event page ships first. Voting must pass a full rehearsal by the evening of December 26. If it doesn't, use paper score sheets with the same four criteria and a spreadsheet for the totals.

@@ -7,6 +7,7 @@ AGA is partnering with Wonder Burundi Initiatives on the Agritech & AI Hackathon
 ## What Changes
 
 - Add a hackathon page with the event details from the flyer: dates, venue, hours, trainers, training program, partners, registration and the 30-spot limit.
+- Show the Wonder Burundi Initiatives logo, and a photo of each trainer who has agreed to one.
 - Show the four judging criteria and their weights, so teams know how they will be scored.
 - Link to the page from the Events page.
 - Add a voting page, opened with a personal voting code:

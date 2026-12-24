@@ -17,6 +17,8 @@ export type HackathonSession = {
   topic: string;
   trainers: string;
   icon: string;
+  /** The session's Teams event. The link disappears after `endsAt`. */
+  online?: { url: string; endsAt: string };
 };
 
 export type JudgingCriterion = {
@@ -83,12 +85,20 @@ export const hackathonSessions: HackathonSession[] = [
     topic: "AI",
     trainers: "Carmel",
     icon: "fa-microchip",
+    online: {
+      url: "https://events.teams.microsoft.com/event/19d76bcd-1138-44d7-9419-456052066beb@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+      endsAt: "2026-12-26T10:00:00+02:00",
+    },
   },
   {
     time: "10:00 AM – 11:00 AM",
     topic: "IoT",
     trainers: "Josué & Dally",
     icon: "fa-wifi",
+    online: {
+      url: "https://events.teams.microsoft.com/event/696e395a-573d-4c10-a533-7a0d063f2881@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
+      endsAt: "2026-12-26T11:00:00+02:00",
+    },
   },
   {
     time: "11:00 AM – 12:00 PM",
@@ -136,6 +146,6 @@ export const judgingCriteria: JudgingCriterion[] = [
   },
 ];
 
-export function hasEventEnded(now = new Date()): boolean {
-  return now.getTime() >= new Date(hackathon.endsAt).getTime();
+export function hasEnded(endsAt: string, now = new Date()): boolean {
+  return now.getTime() >= new Date(endsAt).getTime();
 }

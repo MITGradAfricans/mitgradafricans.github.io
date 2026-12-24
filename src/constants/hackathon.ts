@@ -105,6 +105,10 @@ export const hackathonSessions: HackathonSession[] = [
     topic: "Entrepreneurship",
     trainers: "Carmel",
     icon: "fa-chart-line",
+    online: {
+      url: "https://events.teams.microsoft.com/event/3fc11964-7610-4ed4-a764-8b9fb765ac1a@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+      endsAt: "2026-12-26T12:00:00+02:00",
+    },
   },
   {
     time: "12:00 PM – 1:00 PM",

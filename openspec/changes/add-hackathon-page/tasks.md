@@ -5,13 +5,13 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 ## 1. Content from organisers
 
 - [ ] 1.1 Get a working registration link and confirm it opens the form in a private browser window. The flyer's link and QR code returned 404 on December 23, 2026, so also tell organisers to correct the flyer
-- [ ] 1.2 Get each trainer's agreement to publish their name and photo, plus the original photos. Record who agreed in the pull request; anyone who hasn't gets the placeholder. As of December 23, 2026, organisers report that Carmel, Dally and Josué have agreed. Still needed: Hori's agreement and photo
+- [x] 1.2 Get each trainer's agreement to publish their name and photo, plus the original photos. Record who agreed in the pull request; anyone who hasn't gets the placeholder. As of December 23, 2026, organisers report that all four trainers have agreed
 - [ ] 1.3 Get the Wonder Burundi Initiatives logo file with permission to use it, and confirm the spelling of all names with organisers. The logo has been supplied and reads "Wonder Burundi Initiatives"; "Josué Jitimay" is confirmed. Still needed: the spelling of Dally, Hori and Carmel
 
 ## 2. Event page
 
 - [x] 2.1 Add `src/constants/hackathon.ts` with the event details, trainers, sessions, criteria and an optional registration link; verify every value against the hackathon-page spec and that the weights add up to 100
-- [ ] 2.2 Add approved photos and logos under `src/assets/images/hackathon/`; verify that each file is under 300 KB
+- [x] 2.2 Add approved photos and logos under `src/assets/images/hackathon/`; verify that each file is under 300 KB
 - [x] 2.3 Build `src/pages/Hackathon.tsx` with its own hero and footer and the route `/hackathon`; verify that opening and reloading `/#/hackathon` shows every section in the spec
 - [x] 2.4 Add registration behavior; verify all three states by testing with a link, without a link, and with the clock set past 5:00 PM Bujumbura time on December 27
 - [x] 2.5 Add `styles/hackathon.css`, imported above `responsive.css`; verify there is no sideways scrolling at 375, 800 and 1280 pixels
@@ -47,10 +47,11 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 
 ## 6. Photos, logo and name
 
-- [x] 6.1 Add square photos of Carmel, Dally and, once he has agreed, Josué under `src/assets/images/hackathon/`, and set `photo` for each in `src/constants/hackathon.ts`; verify that each face is fully visible, each photo is on the right card, each file is under 300 KB, and Hori still has the placeholder
+- [x] 6.1 Add square photos of Carmel, Dally and, once agreed, Josué under `src/assets/images/hackathon/`, and set `photo` for each in `src/constants/hackathon.ts`; verify that each face is fully visible, each photo is on the right card, each file is under 300 KB, and Hori still has the placeholder
 - [x] 6.2 Change "Jitimay Joshua" to "Josué Jitimay" and "Joshua & Dally" to "Josué & Dally" in `src/constants/hackathon.ts`; verify that "Joshua" no longer appears on the page
 - [x] 6.3 Show the Wonder Burundi Initiatives logo beside the partnership line in `src/pages/Hackathon.tsx`, with styles in `styles/hackathon.css`; verify at 320, 375, 800 and 1280 pixels that it is whole and nothing scrolls sideways
-- [ ] 6.4 Run `npm run typecheck` and `npm run build`, open a pull request that records who agreed to their photo, and verify the page on the live site after it is merged
+- [x] 6.4 Run `npm run typecheck` and `npm run build`, open a pull request that records who agreed to their photo, and verify the page on the live site after it is merged
+- [ ] 6.5 Add Hori's photo in the same way; verify that all four cards show the right photo, and check the live site after the pull request is merged
 
 ## Workflow follow-up
 

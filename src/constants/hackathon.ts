@@ -1,5 +1,6 @@
 import carmelPhoto from "../assets/images/hackathon/carmel.jpg";
 import dallyPhoto from "../assets/images/hackathon/dally.jpg";
+import horiPhoto from "../assets/images/hackathon/hori.jpg";
 import josuePhoto from "../assets/images/hackathon/josue.jpg";
 import { CriterionKey } from "../services/hackathonVoting";
 
@@ -64,6 +65,7 @@ export const hackathonTrainers: HackathonTrainer[] = [
   {
     name: "Hori",
     expertise: "Trainer in Agriculture, mentors agricultural entrepreneurs",
+    photo: horiPhoto,
   },
   {
     name: "Carmel",

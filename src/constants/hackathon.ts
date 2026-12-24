@@ -1,3 +1,6 @@
+import carmelPhoto from "../assets/images/hackathon/carmel.jpg";
+import dallyPhoto from "../assets/images/hackathon/dally.jpg";
+import josuePhoto from "../assets/images/hackathon/josue.jpg";
 import { CriterionKey } from "../services/hackathonVoting";
 
 export type HackathonTrainer = {
@@ -51,10 +54,12 @@ export const hackathonTrainers: HackathonTrainer[] = [
   {
     name: "Dally",
     expertise: "Trainer in Electronics, IoT, and Arduino",
+    photo: dallyPhoto,
   },
   {
-    name: "Jitimay Joshua",
+    name: "Josué Jitimay",
     expertise: "Software Engineer, specialist in IoT and connected systems",
+    photo: josuePhoto,
   },
   {
     name: "Hori",
@@ -64,6 +69,7 @@ export const hackathonTrainers: HackathonTrainer[] = [
     name: "Carmel",
     brand: "Artcal'O",
     expertise: "Software Developer & Entrepreneur, Co-founder of K SQUAD",
+    photo: carmelPhoto,
   },
 ];
 
@@ -77,7 +83,7 @@ export const hackathonSessions: HackathonSession[] = [
   {
     time: "10:00 AM – 11:00 AM",
     topic: "IoT",
-    trainers: "Joshua & Dally",
+    trainers: "Josué & Dally",
     icon: "fa-wifi",
   },
   {

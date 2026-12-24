@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import wonderBurundiLogo from "../assets/images/hackathon/wonder-burundi-initiatives.webp";
 import Footer from "../components/Footer";
 import HackathonResultsSection from "../components/HackathonResultsSection";
 import HeroSection from "../components/HeroSection";
@@ -81,9 +82,12 @@ function Hackathon() {
         </h2>
         <p className="hackathon-tagline">{hackathon.tagline}</p>
         <Registration />
-        <p className="hackathon-partners">
-          {hackathon.partners[0]} in partnership with {hackathon.partners[1]}
-        </p>
+        <div className="hackathon-partners">
+          <img src={wonderBurundiLogo} alt="" width={857} height={432} />
+          <p>
+            {hackathon.partners[0]} in partnership with {hackathon.partners[1]}
+          </p>
+        </div>
       </HeroSection>
       <div className="hackathon-stripe" aria-hidden="true" />
 

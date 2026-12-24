@@ -17,6 +17,17 @@ The hackathon page SHALL show the event name, the dates December 26–27, 2026, 
 - **WHEN** a visitor outside Burundi views the event hours or training program
 - **THEN** the times are shown as Bujumbura time and labelled that way
 
+### Requirement: Partner logo
+The page SHALL show the Wonder Burundi Initiatives logo with the partnership line, unchanged in color and proportions. The partnership line SHALL stay readable as text.
+
+#### Scenario: Visitor sees the partners
+- **WHEN** a visitor opens the hackathon page
+- **THEN** they see the logo next to the text "Wonder Burundi Initiatives in partnership with MIT AGA"
+
+#### Scenario: Visitor is on a phone
+- **WHEN** a visitor opens the page on a screen 320 pixels wide
+- **THEN** the whole logo is visible and the page does not scroll sideways
+
 ### Requirement: Trainers
 The page SHALL list each trainer with their name and area of expertise. It SHALL show a trainer's photo only when that trainer has agreed to its publication.
 
@@ -24,20 +35,20 @@ The page SHALL list each trainer with their name and area of expertise. It SHALL
 - **WHEN** a visitor views the trainers
 - **THEN** they see these four, with this expertise:
   - Dally: Trainer in Electronics, IoT, and Arduino
-  - Jitimay Joshua: Software Engineer, specialist in IoT and connected systems
+  - Josué Jitimay: Software Engineer, specialist in IoT and connected systems
   - Hori: Trainer in Agriculture, mentors agricultural entrepreneurs
   - Carmel (Artcal'O): Software Developer & Entrepreneur, Co-founder of K SQUAD
 
 #### Scenario: Trainer has agreed to a photo
 - **WHEN** a trainer's photo is approved for publication
-- **THEN** the page shows the photo, with text describing it for screen readers
+- **THEN** the page shows the photo, with the trainer's whole face visible and text describing it for screen readers
 
 #### Scenario: Trainer has not agreed to a photo
 - **WHEN** a trainer has no approved photo
 - **THEN** the page shows their name and expertise with a neutral placeholder
 
 ### Requirement: Training program
-The page SHALL list the training sessions in order, each with its time, topic and trainers: AI 09:00–10:00 AM with Carmel, IoT 10:00–11:00 AM with Joshua and Dally, Entrepreneurship 11:00 AM – 12:00 PM with Carmel, and Agriculture 12:00–1:00 PM with Hori.
+The page SHALL list the training sessions in order, each with its time, topic and trainers: AI 09:00–10:00 AM with Carmel, IoT 10:00–11:00 AM with Josué and Dally, Entrepreneurship 11:00 AM – 12:00 PM with Carmel, and Agriculture 12:00–1:00 PM with Hori.
 
 #### Scenario: Visitor checks the program
 - **WHEN** a visitor views the training program

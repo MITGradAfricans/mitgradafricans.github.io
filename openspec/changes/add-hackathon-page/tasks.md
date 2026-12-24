@@ -1,12 +1,12 @@
 # Tasks
 
-Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
+Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second. Group 6 ships on its own.
 
 ## 1. Content from organisers
 
 - [ ] 1.1 Get a working registration link and confirm it opens the form in a private browser window. The flyer's link and QR code returned 404 on December 23, 2026, so also tell organisers to correct the flyer
-- [ ] 1.2 Get each trainer's agreement to publish their name and photo, plus the original photos. Record who agreed in the pull request; anyone who hasn't gets the placeholder
-- [ ] 1.3 Get the Wonder Burundi Initiatives logo file with permission to use it, and confirm the spelling of all names with organisers
+- [ ] 1.2 Get each trainer's agreement to publish their name and photo, plus the original photos. Record who agreed in the pull request; anyone who hasn't gets the placeholder. As of December 23, 2026, organisers report that Carmel, Dally and Josué have agreed. Still needed: Hori's agreement and photo
+- [ ] 1.3 Get the Wonder Burundi Initiatives logo file with permission to use it, and confirm the spelling of all names with organisers. The logo has been supplied and reads "Wonder Burundi Initiatives"; "Josué Jitimay" is confirmed. Still needed: the spelling of Dally, Hori and Carmel
 
 ## 2. Event page
 
@@ -44,6 +44,13 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [ ] 5.3 Run `npm run typecheck` and `npm run build`, check code entry, both ballots and their saved and error messages by keyboard, with a screen reader and at 375 pixels, open the pull request, and verify the voting page on the live site after it is merged
 - [ ] 5.4 Rehearse on the live site by the evening of December 26 with at least two judge codes, three audience codes and three teams named "TEST 1" to "TEST 3", from code entry to published results; verify the totals by hand, then reset straight away
 - [ ] 5.5 Confirm the reset and print paper score sheets as a backup; verify that no teams, codes, votes or results remain, the state is exactly `not_open`, and the live page shows no results
+
+## 6. Photos, logo and name
+
+- [x] 6.1 Add square photos of Carmel, Dally and, once he has agreed, Josué under `src/assets/images/hackathon/`, and set `photo` for each in `src/constants/hackathon.ts`; verify that each face is fully visible, each photo is on the right card, each file is under 300 KB, and Hori still has the placeholder
+- [x] 6.2 Change "Jitimay Joshua" to "Josué Jitimay" and "Joshua & Dally" to "Josué & Dally" in `src/constants/hackathon.ts`; verify that "Joshua" no longer appears on the page
+- [x] 6.3 Show the Wonder Burundi Initiatives logo beside the partnership line in `src/pages/Hackathon.tsx`, with styles in `styles/hackathon.css`; verify at 320, 375, 800 and 1280 pixels that it is whole and nothing scrolls sideways
+- [ ] 6.4 Run `npm run typecheck` and `npm run build`, open a pull request that records who agreed to their photo, and verify the page on the live site after it is merged
 
 ## Workflow follow-up
 

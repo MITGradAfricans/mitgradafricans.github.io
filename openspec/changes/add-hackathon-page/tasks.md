@@ -4,7 +4,7 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 
 ## 1. Content from organisers
 
-- [ ] 1.1 Get a working registration link and confirm it opens the form in a private browser window. The flyer's link and QR code returned 404 on December 23, 2026, so also tell organisers to correct the flyer
+- [x] 1.1 Get a working registration link and confirm it opens the form in a private browser window. The flyer's link and QR code returned 404 on December 23, 2026, so also tell organisers to correct the flyer. On December 23, 2026, organisers chose the Teams event for the online session as the registration link; it opens without signing in
 - [x] 1.2 Get each trainer's agreement to publish their name and photo, plus the original photos. Record who agreed in the pull request; anyone who hasn't gets the placeholder. As of December 23, 2026, organisers report that all four trainers have agreed
 - [ ] 1.3 Get the Wonder Burundi Initiatives logo file with permission to use it, and confirm the spelling of all names with organisers. The logo has been supplied and reads "Wonder Burundi Initiatives"; "Josué Jitimay" is confirmed. Still needed: the spelling of Dally, Hori and Carmel
 
@@ -54,7 +54,8 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 6.5 Add Hori's photo in the same way; verify that all four cards show the right photo, and check the live site after the pull request is merged
 - [x] 6.6 Replace the backgrounds of Dally's and Hori's photos with plain white; verify that hair, ears and clothing are intact with no leftover background, the faces are unchanged, and the photos still stand out from the page
 - [x] 6.7 Show the online session with its Teams link under the training program; verify that the link opens the event without signing in, the block fits at 320, 375, 800 and 1280 pixels, and it disappears after the session ends
-- [ ] 6.8 Run `npm run typecheck` and `npm run build`, open the pull request, and verify the page on the live site after it is merged
+- [x] 6.8 Run `npm run typecheck` and `npm run build`, open the pull request, and verify the page on the live site after it is merged
+- [ ] 6.9 Use the Teams event as the main registration link and say what it opens; verify the button, the closed message after the session, the ended message after the event, and the live site after the pull request is merged
 
 ## Workflow follow-up
 

@@ -18,7 +18,7 @@ import { fetchResults, isVotingConfigured } from "../services/hackathonVoting";
 function Registration() {
   const state = getRegistrationState();
 
-  if (state === "closed") {
+  if (state === "eventEnded") {
     return (
       <p className="hackathon-registration-note">
         This event has ended. Thank you to everyone who took part.
@@ -35,6 +35,15 @@ function Registration() {
     );
   }
 
+  if (state === "registrationClosed") {
+    return (
+      <p className="hackathon-registration-note">
+        Online registration has closed. The hackathon runs until 5:00 PM on
+        December 27.
+      </p>
+    );
+  }
+
   return (
     <>
       <a
@@ -46,7 +55,10 @@ function Registration() {
         Register for the hackathon
       </a>
       <p className="hackathon-registration-note">
-        Only {hackathon.spots} spots available. The form opens in a new tab.
+        Only {hackathon.spots} spots available.
+      </p>
+      <p className="hackathon-registration-detail">
+        {hackathon.registrationNote}
       </p>
     </>
   );

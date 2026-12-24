@@ -26,7 +26,21 @@ export type JudgingCriterion = {
   question: string;
 };
 
-export type RegistrationState = "open" | "comingSoon" | "closed";
+export type RegistrationState =
+  | "open"
+  | "comingSoon"
+  | "registrationClosed"
+  | "eventEnded";
+
+/** One online session on Teams. Organisers also use it for hackathon registration. */
+export const onlineSession = {
+  title: "Questions, recap and moving into teams",
+  titleFr: "Questions, synthèse et transition vers le travail en équipes",
+  when: "Saturday, December 26, 12:30 PM – 1:00 PM",
+  /** The block disappears from the page after this time. */
+  endsAt: "2026-12-26T13:00:00+02:00",
+  url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
+};
 
 export const hackathon = {
   name: "Agritech & AI Hackathon",
@@ -44,11 +58,16 @@ export const hackathon = {
   /** 5:00 PM in Bujumbura on the last day. */
   endsAt: "2026-12-27T17:00:00+02:00",
   /**
-   * The organisers' registration form. Leave empty to show "coming soon".
+   * The main registration link. Leave empty to show "coming soon". Organisers
+   * chose the Teams event for the online session, which stops being useful when
+   * that session ends. For a different link, update `registrationClosesAt` too.
    * Open the link in a private window before adding it: the one printed on the
    * first flyer (forms.gle/Uwp7DUUnRWaQ7JKf9) does not work.
    */
-  registrationUrl: "",
+  registrationUrl: onlineSession.url,
+  registrationNote:
+    "Opens the Teams page for our online session on Saturday, December 26, 12:30 PM – 1:00 PM, Bujumbura time.",
+  registrationClosesAt: onlineSession.endsAt,
 };
 
 export const hackathonTrainers: HackathonTrainer[] = [
@@ -102,16 +121,6 @@ export const hackathonSessions: HackathonSession[] = [
   },
 ];
 
-/** One online session on Teams. This is not registration for the hackathon. */
-export const onlineSession = {
-  title: "Questions, recap and moving into teams",
-  titleFr: "Questions, synthèse et transition vers le travail en équipes",
-  when: "Saturday, December 26, 12:30 PM – 1:00 PM",
-  /** The block disappears from the page after this time. */
-  endsAt: "2026-12-26T13:00:00+02:00",
-  url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
-};
-
 // The weights must match hackathon_publish() in supabase/hackathon.sql.
 export const judgingCriteria: JudgingCriterion[] = [
   {
@@ -146,7 +155,12 @@ export const judgingCriteria: JudgingCriterion[] = [
 
 export function getRegistrationState(now = new Date()): RegistrationState {
   if (now.getTime() >= new Date(hackathon.endsAt).getTime()) {
-    return "closed";
+    return "eventEnded";
   }
-  return hackathon.registrationUrl ? "open" : "comingSoon";
+  if (!hackathon.registrationUrl) {
+    return "comingSoon";
+  }
+  return now.getTime() < new Date(hackathon.registrationClosesAt).getTime()
+    ? "open"
+    : "registrationClosed";
 }

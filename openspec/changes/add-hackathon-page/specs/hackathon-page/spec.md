@@ -55,7 +55,7 @@ The page SHALL list the training sessions in order, each with its time, topic an
 - **THEN** they see the four sessions in time order, each with its topic and trainers
 
 ### Requirement: Online session
-The page SHALL link to the Teams event for the online session on December 26, 2026, 12:30–1:00 PM Bujumbura time. It SHALL describe the link as one online session, not as registration for the hackathon.
+The page SHALL link to the Teams event for the online session on December 26, 2026, 12:30–1:00 PM Bujumbura time. It SHALL describe the event as one online session.
 
 #### Scenario: Visitor joins the online session
 - **WHEN** a visitor views the training program before the session ends
@@ -77,11 +77,19 @@ The page SHALL show the four judging criteria with their weights and guiding que
   - Clarity of demo (15%): Can a non-technical judge understand what the tool does and why it matters in under two minutes?
 
 ### Requirement: Registration
-Until the event ends, the page SHALL offer a registration link that opens the organisers' form. The page MUST NOT show a link that is known not to work.
+Until registration closes, the page SHALL offer the registration link chosen by the organisers, and SHALL say what the link opens. The page MUST NOT show a link that is known not to work.
 
 #### Scenario: Registration is available
-- **WHEN** a visitor selects the registration link before the event ends
-- **THEN** the organisers' registration form opens
+- **WHEN** a visitor selects the registration link before registration closes
+- **THEN** the organisers' Teams event opens in a new tab
+
+#### Scenario: Visitor reads what the link opens
+- **WHEN** a visitor sees the registration link
+- **THEN** the text beside it says that it opens the Teams page for the online session on December 26, 12:30–1:00 PM Bujumbura time
+
+#### Scenario: The online session is over but the event is not
+- **WHEN** a visitor opens the page after 1:00 PM on December 26 and before 5:00 PM on December 27, Bujumbura time
+- **THEN** the page says online registration has closed and shows no link
 
 #### Scenario: No working form
 - **WHEN** organisers have not supplied a working registration link

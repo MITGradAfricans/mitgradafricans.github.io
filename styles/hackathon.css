@@ -73,6 +73,11 @@
   font-weight: 600;
 }
 
+.hackathon-registration-detail {
+  max-width: 38rem;
+  margin-top: -0.75rem;
+}
+
 .hackathon-partners {
   display: flex;
   flex-wrap: wrap;
@@ -488,7 +493,7 @@
 
 @media (max-width: 768px) {
   /* The menu bar is fixed over the top of the page on small screens. */
-  .hackathon-hero--short .hackathon-hero-content {
+  .hackathon-hero .hackathon-hero-content {
     padding-top: 5rem;
   }
 

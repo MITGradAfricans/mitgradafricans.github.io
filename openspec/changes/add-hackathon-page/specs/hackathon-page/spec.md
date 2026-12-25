@@ -7,7 +7,7 @@ Gives attendees, teams and partners one public place to find the hackathon's sch
 ## ADDED Requirements
 
 ### Requirement: Event details
-The hackathon page SHALL show the event name, the dates December 26–27, 2026, the daily hours 08:00 AM – 5:00 PM Bujumbura time, the venue "Ngagara 4, Africa Boulevard No. 2, Bujumbura", the limit of 30 spots, and both partners: Wonder Burundi Initiatives and MIT AGA.
+The hackathon page SHALL show the event name, the dates December 26–27, 2026, the hours in Bujumbura time (08:00 AM – 5:00 PM on December 26 and 08:00 AM – 6:00 PM on December 27), the venue "Ngagara 4, Africa Boulevard No. 2, Bujumbura", the limit of 30 spots, and both partners: Wonder Burundi Initiatives and MIT AGA.
 
 #### Scenario: Visitor opens the page
 - **WHEN** a visitor opens the hackathon page
@@ -48,14 +48,15 @@ The page SHALL list each trainer with their name and area of expertise. It SHALL
 - **THEN** the page shows their name and expertise with a neutral placeholder
 
 ### Requirement: Training program
-The page SHALL list the training sessions in order, each with its time, topic and trainers: AI 09:00–10:00 AM with Carmel, IoT 10:00–11:00 AM with Josué and Dally, Entrepreneurship 11:00 AM – 12:00 PM with Carmel, and Agriculture 12:00–1:00 PM with Hori.
+The page SHALL list the training sessions in order, each with its time, topic and trainers: AI 09:00–10:00 AM with Carmel, IoT 10:00–11:00 AM with Josué and Dally, Entrepreneurship 11:00 AM – 12:00 PM with Carmel, and Agriculture 12:00–12:30 PM with Hori.
 
 #### Scenario: Visitor checks the program
 - **WHEN** a visitor views the training program
 - **THEN** they see the four sessions in time order, each with its topic and trainers
+- **AND** no session overlaps another or the 12:30 PM online session
 
 ### Requirement: Training sessions on Teams
-A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (09:00–10:00 AM), IoT (10:00–11:00 AM) and Entrepreneurship (11:00 AM–12:00 PM), Bujumbura time.
+A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (09:00–10:00 AM), IoT (10:00–11:00 AM), Entrepreneurship (11:00 AM–12:00 PM) and Agriculture (12:00–12:30 PM), Bujumbura time.
 
 #### Scenario: Visitor joins a training session
 - **WHEN** a visitor selects the Teams link of a training session
@@ -69,16 +70,24 @@ A training session that has a Teams event SHALL show a link to it beside that se
 - **WHEN** a training session has no Teams event
 - **THEN** the session is listed without a link
 
-### Requirement: Online session
-The page SHALL link to the Teams event for the online session on December 26, 2026, 12:30–1:00 PM Bujumbura time. It SHALL describe the event as one online session.
+### Requirement: Online sessions
+The page SHALL list these two online sessions in time order, each with its title, its own date and time in Bujumbura time, and a link to its own Teams event, until that session ends:
 
-#### Scenario: Visitor joins the online session
-- **WHEN** a visitor views the training program before the session ends
-- **THEN** they see the session's title, date and time, and a link that opens the Teams event in a new tab
+- Questions, recap and moving into teams: Saturday, December 26, 2026, 12:30–1:00 PM
+- Pitches, jury, prizes and closing: Sunday, December 27, 2026, 3:30–6:00 PM
 
-#### Scenario: Session is over
-- **WHEN** a visitor opens the page after 1:00 PM Bujumbura time on December 26, 2026
-- **THEN** the online session is no longer shown
+#### Scenario: Visitor joins an online session
+- **WHEN** a visitor selects the link of an online session before it ends
+- **THEN** that session's own Teams event opens in a new tab
+
+#### Scenario: Questions session is over
+- **WHEN** a visitor opens the page after 1:00 PM Bujumbura time on December 26, 2026 and before the closing session ends
+- **THEN** the questions session is no longer shown and the closing session still is
+- **AND** nothing on the page gives December 26 as the date of the closing session's link
+
+#### Scenario: Closing session is over
+- **WHEN** a visitor opens the page after 6:00 PM Bujumbura time on December 27, 2026
+- **THEN** no online session is shown
 
 ### Requirement: Judging criteria
 The page SHALL show the four judging criteria with their weights and guiding questions: Technical execution 30%, Africa Fit 30%, Feasibility 25% and Clarity of demo 15%.
@@ -98,8 +107,12 @@ All 30 spots are filled. The page SHALL say that registration is closed and MUST
 - **WHEN** a visitor opens the page before the event ends
 - **THEN** it says registration is closed and all 30 spots are filled, with no registration link
 
+#### Scenario: Closing session is under way
+- **WHEN** a visitor opens the page at 5:30 PM Bujumbura time on December 27, 2026
+- **THEN** the page does not say the event has ended
+
 #### Scenario: Event is over
-- **WHEN** a visitor opens the page after 5:00 PM Bujumbura time on December 27, 2026
+- **WHEN** a visitor opens the page after 6:00 PM Bujumbura time on December 27, 2026
 - **THEN** the page says the event has ended
 
 ### Requirement: Finding the page

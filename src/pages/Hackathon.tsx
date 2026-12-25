@@ -10,7 +10,7 @@ import {
   hackathonTrainers,
   hasEnded,
   judgingCriteria,
-  onlineSession,
+  onlineSessions,
 } from "../constants/hackathon";
 import { savedResults } from "../constants/hackathonResults";
 import { fetchResults, isVotingConfigured } from "../services/hackathonVoting";
@@ -80,8 +80,10 @@ function Hackathon() {
             <dt>
               <i className="fas fa-clock" aria-hidden="true"></i> Hours
             </dt>
+            {hackathon.hours.map((day) => (
+              <dd key={day}>{day}</dd>
+            ))}
             <dd>
-              {hackathon.hours}
               <span>{hackathon.timeZoneLabel}</span>
             </dd>
           </div>
@@ -128,8 +130,9 @@ function Hackathon() {
           <p>
             Training sessions in the morning, {hackathon.trainingHours},{" "}
             {hackathon.timeZoneLabel}.
-            {!hasEnded(onlineSession.endsAt) &&
-              " Teams links are for Saturday, December 26."}
+            {hackathonSessions.some(
+              ({ online }) => online && !hasEnded(online.endsAt),
+            ) && " The training links are for Saturday, December 26."}
           </p>
           <ol>
             {hackathonSessions.map(({ time, topic, trainers, icon, online }) => (
@@ -152,26 +155,28 @@ function Hackathon() {
               </li>
             ))}
           </ol>
-          {!hasEnded(onlineSession.endsAt) && (
-            <div className="hackathon-online">
-              <div>
-                <h3>Online session: {onlineSession.title}</h3>
-                <p lang="fr">{onlineSession.titleFr}</p>
-                <p>
-                  {onlineSession.when}, {hackathon.timeZoneLabel}. Open to
-                  everyone.
-                </p>
+          {onlineSessions
+            .filter(({ endsAt }) => !hasEnded(endsAt))
+            .map(({ title, titleFr, when, url }) => (
+              <div key={url} className="hackathon-online">
+                <div>
+                  <h3>Online session: {title}</h3>
+                  <p lang="fr">{titleFr}</p>
+                  <p>
+                    {when}, {hackathon.timeZoneLabel}. Open to everyone.
+                  </p>
+                </div>
+                <a
+                  href={url}
+                  className="btn hackathon-register"
+                  aria-label={`Join on Teams: ${title}, ${when}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Join on Teams
+                </a>
               </div>
-              <a
-                href={onlineSession.url}
-                className="btn hackathon-register"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Join on Teams
-              </a>
-            </div>
-          )}
+            ))}
         </div>
       </section>
 

@@ -97,7 +97,11 @@ A sixth navbar link makes labels wrap at around 800 pixels wide. The event is al
 
 ### 8. Content in one constants file
 
-Trainers, sessions, criteria and the online session link live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
+Trainers, sessions, criteria and the online sessions live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
+
+The two online sessions are a list, so each has its own title, date, link and end time and disappears on its own. The closing session is not added to the training program, because it is not training and takes place on the second day.
+
+The flyer gives 08:00 AM – 5:00 PM for both days, but the Teams event for the closing session runs until 6:00 PM on December 27. The plan follows the Teams event for that day, because the page would otherwise say the event has ended during the prize-giving. December 26 keeps the flyer's hours.
 
 ### 9. Images are prepared before they are added
 
@@ -135,6 +139,7 @@ The logo has white lettering on its own teal background, so it keeps that backgr
 None of these change what gets built:
 
 - Who are the judges? If trainers mentor teams, organisers should decide whether they may also judge.
-- Does the training program run on both days, or only on December 26? The flyer doesn't say, so the page repeats its wording.
-- When does voting open and close on December 27?
+- Does the training program repeat on December 27? All the training Teams events are for December 26, and the flyer doesn't say. The page therefore labels the training links as December 26.
+- Do organisers agree that December 27 ends at 6:00 PM? The plan assumes so (see decision 8). If the Teams event is changed to end at 5:00 PM, only the times in the constants file change.
+- When does voting open and close on December 27? Pitches start at 3:30 PM, and results must be published before the prizes are given, during the same session.
 - Which AGA account will own the Supabase project?

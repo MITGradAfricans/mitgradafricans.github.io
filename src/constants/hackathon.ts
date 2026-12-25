@@ -21,6 +21,15 @@ export type HackathonSession = {
   online?: { url: string; endsAt: string };
 };
 
+export type OnlineSession = {
+  title: string;
+  titleFr: string;
+  when: string;
+  /** The session disappears from the page after this time. */
+  endsAt: string;
+  url: string;
+};
+
 export type JudgingCriterion = {
   key: CriterionKey;
   name: string;
@@ -28,15 +37,23 @@ export type JudgingCriterion = {
   question: string;
 };
 
-/** One online session on Teams. */
-export const onlineSession = {
-  title: "Questions, recap and moving into teams",
-  titleFr: "Questions, synthèse et transition vers le travail en équipes",
-  when: "Saturday, December 26, 12:30 PM – 1:00 PM",
-  /** The block disappears from the page after this time. */
-  endsAt: "2026-12-26T13:00:00+02:00",
-  url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
-};
+/** Sessions on Teams that are not part of the training, in time order. */
+export const onlineSessions: OnlineSession[] = [
+  {
+    title: "Questions, recap and moving into teams",
+    titleFr: "Questions, synthèse et transition vers le travail en équipes",
+    when: "Saturday, December 26, 12:30 PM – 1:00 PM",
+    endsAt: "2026-12-26T13:00:00+02:00",
+    url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
+  },
+  {
+    title: "Pitches, jury, prizes and closing",
+    titleFr: "Pitchs, jury, délibération, prix et clôture",
+    when: "Sunday, December 27, 3:30 PM – 6:00 PM",
+    endsAt: "2026-12-27T18:00:00+02:00",
+    url: "https://events.teams.microsoft.com/event/0198898a-d832-446f-81ac-e13d16ef40fd@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+  },
+];
 
 export const hackathon = {
   name: "Agritech & AI Hackathon",
@@ -45,14 +62,14 @@ export const hackathon = {
   slogan: "Innovate Today, Feed Tomorrow.",
   dates: "December 26 – 27, 2026",
   city: "Bujumbura",
-  hours: "08:00 AM – 5:00 PM",
+  hours: ["Dec 26: 08:00 AM – 5:00 PM", "Dec 27: 08:00 AM – 6:00 PM"],
   timeZoneLabel: "Bujumbura time (UTC+2)",
   trainingHours: "09:00 AM – 1:00 PM",
   venue: "Ngagara 4, Africa Boulevard No. 2, Bujumbura",
   spots: 30,
   partners: ["Wonder Burundi Initiatives", "MIT AGA"],
-  /** 5:00 PM in Bujumbura on the last day. */
-  endsAt: "2026-12-27T17:00:00+02:00",
+  /** 6:00 PM in Bujumbura on the last day, when the closing session ends. */
+  endsAt: "2026-12-27T18:00:00+02:00",
 };
 
 export const hackathonTrainers: HackathonTrainer[] = [
@@ -111,10 +128,14 @@ export const hackathonSessions: HackathonSession[] = [
     },
   },
   {
-    time: "12:00 PM – 1:00 PM",
+    time: "12:00 PM – 12:30 PM",
     topic: "Agriculture",
     trainers: "Hori",
     icon: "fa-seedling",
+    online: {
+      url: "https://events.teams.microsoft.com/event/f3d29300-baf8-48a2-af42-cfe049e99a94@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+      endsAt: "2026-12-26T12:30:00+02:00",
+    },
   },
 ];
 

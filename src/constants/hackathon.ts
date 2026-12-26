@@ -51,7 +51,7 @@ export const onlineSessions: OnlineSession[] = [
     titleFr: "Pitchs, jury, délibération, prix et clôture",
     when: "Sunday, December 27, 3:30 PM – 6:00 PM",
     endsAt: "2026-12-27T18:00:00+02:00",
-    url: "https://events.teams.microsoft.com/event/0198898a-d832-446f-81ac-e13d16ef40fd@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+    url: "https://teams.microsoft.com/meet/2599927561905242?p=y5WBgJJaJRxcWHxAtd",
   },
 ];
 
@@ -103,7 +103,7 @@ export const hackathonSessions: HackathonSession[] = [
     trainers: "Carmel",
     icon: "fa-microchip",
     online: {
-      url: "https://events.teams.microsoft.com/event/19d76bcd-1138-44d7-9419-456052066beb@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+      url: "https://teams.microsoft.com/meet/2773627661229669?p=uyyPFDdAzjl2mpJJp3",
       endsAt: "2026-12-26T10:00:00+02:00",
     },
   },

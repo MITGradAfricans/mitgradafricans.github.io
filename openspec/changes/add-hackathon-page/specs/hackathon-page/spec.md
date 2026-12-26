@@ -48,15 +48,15 @@ The page SHALL list each trainer with their name and area of expertise. It SHALL
 - **THEN** the page shows their name and expertise with a neutral placeholder
 
 ### Requirement: Training program
-The page SHALL list the training sessions in order, each with its time, topic and trainers: AI 09:00–10:00 AM with Carmel, IoT 10:00–11:00 AM with Josué and Dally, Entrepreneurship 11:00 AM – 12:00 PM with Carmel, and Agriculture 12:00–12:30 PM with Hori.
+The page SHALL list the training sessions in order, each with its time, topic and trainers: AI 11:00 AM – 12:00 PM with Carmel, IoT 12:00–1:00 PM with Josué and Dally, Entrepreneurship 1:00–2:00 PM with Carmel, and Agriculture 2:00–2:30 PM with Hori. It SHALL say that the program runs 2 hours late and that these are the new times, until the last training session ends.
 
 #### Scenario: Visitor checks the program
 - **WHEN** a visitor views the training program
 - **THEN** they see the four sessions in time order, each with its topic and trainers
-- **AND** no session overlaps another or the 12:30 PM online session
+- **AND** no session overlaps another
 
 ### Requirement: Training sessions on Teams
-A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (09:00–10:00 AM), IoT (10:00–11:00 AM), Entrepreneurship (11:00 AM–12:00 PM) and Agriculture (12:00–12:30 PM), Bujumbura time.
+A training session that has a Teams event SHALL show a link to it beside that session, until the session ends. On December 26, 2026 these are AI (11:00 AM–12:00 PM), IoT (12:00–1:00 PM), Entrepreneurship (1:00–2:00 PM) and Agriculture (2:00–2:30 PM), Bujumbura time.
 
 #### Scenario: Visitor joins a training session
 - **WHEN** a visitor selects the Teams link of a training session
@@ -70,20 +70,12 @@ A training session that has a Teams event SHALL show a link to it beside that se
 - **WHEN** a training session has no Teams event
 - **THEN** the session is listed without a link
 
-### Requirement: Online sessions
-The page SHALL list these two online sessions in time order, each with its title, its own date and time in Bujumbura time, and a link to its own Teams event, until that session ends:
+### Requirement: Online closing session
+The page SHALL show the online closing session "Pitches, jury, prizes and closing" on Sunday, December 27, 2026, 3:30–6:00 PM Bujumbura time, with its title, date, time and a link to its Teams meeting, until it ends. It MUST NOT show the questions and recap session of December 26.
 
-- Questions, recap and moving into teams: Saturday, December 26, 2026, 12:30–1:00 PM
-- Pitches, jury, prizes and closing: Sunday, December 27, 2026, 3:30–6:00 PM
-
-#### Scenario: Visitor joins an online session
-- **WHEN** a visitor selects the link of an online session before it ends
-- **THEN** that session's own Teams event opens in a new tab
-
-#### Scenario: Questions session is over
-- **WHEN** a visitor opens the page after 1:00 PM Bujumbura time on December 26, 2026 and before the closing session ends
-- **THEN** the questions session is no longer shown and the closing session still is
-- **AND** nothing on the page gives December 26 as the date of the closing session's link
+#### Scenario: Visitor joins the closing session
+- **WHEN** a visitor selects the link of the closing session before it ends
+- **THEN** its Teams meeting opens in a new tab
 
 #### Scenario: Closing session is over
 - **WHEN** a visitor opens the page after 6:00 PM Bujumbura time on December 27, 2026

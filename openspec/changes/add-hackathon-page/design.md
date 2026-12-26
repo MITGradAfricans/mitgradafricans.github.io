@@ -99,7 +99,7 @@ A sixth navbar link makes labels wrap at around 800 pixels wide. The event is al
 
 Trainers, sessions, criteria and the online sessions live in `src/constants/hackathon.ts`, following `teamMembers.ts`. The criteria weights also exist in the database, where the totals are calculated, so the database test checks the worked example from the spec.
 
-The two online sessions are a list, so each has its own title, date, link and end time and disappears on its own. The closing session is not added to the training program, because it is not training and takes place on the second day.
+The online sessions are a list, and each entry has its own title, date, link and end time and disappears on its own. Only the closing session is listed: organisers asked to remove the questions and recap session of December 26. The closing session is not added to the training program, because it is not training and takes place on the second day.
 
 The flyer gives 08:00 AM – 5:00 PM for both days, but the Teams event for the closing session runs until 6:00 PM on December 27. The plan follows the Teams event for that day, because the page would otherwise say the event has ended during the prize-giving. December 26 keeps the flyer's hours.
 

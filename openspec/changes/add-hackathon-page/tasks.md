@@ -65,7 +65,8 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 6.16 Run `npm run typecheck` and `npm run build`, open the pull request, and check the live site after it is merged, before the first session at 9:00 AM on December 26
 - [x] 6.17 Replace the Teams links of the IoT, Entrepreneurship and Agriculture sessions with the meeting links from the organisers; verify that each button opens its own meeting, then check the live site after the pull request is merged
 - [x] 6.18 In `src/constants/hackathon.ts`, replace the Teams link of the closing session with https://teams.microsoft.com/meet/2599927561905242?p=y5WBgJJaJRxcWHxAtd and that of the AI session with https://teams.microsoft.com/meet/2773627661229669?p=uyyPFDdAzjl2mpJJp3, keeping all times; verify that the closing button opens its new link until 6:00 PM on December 27, that the AI button has its new link when the clock is set before 10:00 AM on December 26 and is hidden after, and that the other links are unchanged
-- [ ] 6.19 Run `npm run typecheck` and `npm run build`, open the pull request, and check the live site after it is merged, before the closing session at 3:30 PM on December 27
+- [x] 6.19 Move the whole December 26 program 2 hours later in `src/constants/hackathon.ts` and say so on the page; verify that each button is shown until its session's new end time and the page fits at 320, 375, 800 and 1280 pixels
+- [ ] 6.20 Run `npm run typecheck` and `npm run build`, open the pull request, and check the live site after it is merged, as soon as possible on December 26
 
 ## Workflow follow-up
 

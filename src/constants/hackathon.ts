@@ -42,8 +42,8 @@ export const onlineSessions: OnlineSession[] = [
   {
     title: "Questions, recap and moving into teams",
     titleFr: "Questions, synthèse et transition vers le travail en équipes",
-    when: "Saturday, December 26, 12:30 PM – 1:00 PM",
-    endsAt: "2026-12-26T13:00:00+02:00",
+    when: "Saturday, December 26, 2:30 PM – 3:00 PM",
+    endsAt: "2026-12-26T15:00:00+02:00",
     url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
   },
   {
@@ -64,7 +64,7 @@ export const hackathon = {
   city: "Bujumbura",
   hours: ["Dec 26: 08:00 AM – 5:00 PM", "Dec 27: 08:00 AM – 6:00 PM"],
   timeZoneLabel: "Bujumbura time (UTC+2)",
-  trainingHours: "09:00 AM – 1:00 PM",
+  trainingHours: "11:00 AM – 3:00 PM",
   venue: "Ngagara 4, Africa Boulevard No. 2, Bujumbura",
   spots: 30,
   partners: ["Wonder Burundi Initiatives", "MIT AGA"],
@@ -98,43 +98,43 @@ export const hackathonTrainers: HackathonTrainer[] = [
 
 export const hackathonSessions: HackathonSession[] = [
   {
-    time: "09:00 AM – 10:00 AM",
+    time: "11:00 AM – 12:00 PM",
     topic: "AI",
     trainers: "Carmel",
     icon: "fa-microchip",
     online: {
       url: "https://teams.microsoft.com/meet/2773627661229669?p=uyyPFDdAzjl2mpJJp3",
-      endsAt: "2026-12-26T10:00:00+02:00",
+      endsAt: "2026-12-26T12:00:00+02:00",
     },
   },
   {
-    time: "10:00 AM – 11:00 AM",
+    time: "12:00 PM – 01:00 PM",
     topic: "IoT",
     trainers: "Josué & Dally",
     icon: "fa-wifi",
     online: {
       url: "https://teams.microsoft.com/meet/279025529214540?p=dz8S4PrZs5vyQn3pPn",
-      endsAt: "2026-12-26T11:00:00+02:00",
+      endsAt: "2026-12-26T13:00:00+02:00",
     },
   },
   {
-    time: "11:00 AM – 12:00 PM",
+    time: "01:00 PM – 02:00 PM",
     topic: "Entrepreneurship",
     trainers: "Carmel",
     icon: "fa-chart-line",
     online: {
       url: "https://teams.microsoft.com/meet/2871680847151228?p=pnMcw3DULw5OTQ24QB",
-      endsAt: "2026-12-26T12:00:00+02:00",
+      endsAt: "2026-12-26T14:00:00+02:00",
     },
   },
   {
-    time: "12:00 PM – 12:30 PM",
+    time: "02:00 PM – 02:30 PM",
     topic: "Agriculture",
     trainers: "Hori",
     icon: "fa-seedling",
     online: {
       url: "https://teams.microsoft.com/meet/254974501521399?p=XXwlqkskFCV9X9UkKi",
-      endsAt: "2026-12-26T12:30:00+02:00",
+      endsAt: "2026-12-26T14:30:00+02:00",
     },
   },
 ];

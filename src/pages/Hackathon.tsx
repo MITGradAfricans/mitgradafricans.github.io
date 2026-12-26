@@ -128,11 +128,11 @@ function Hackathon() {
         <div className="hackathon-program">
           <h2 id="hackathon-program">Training Program</h2>
           <p>
-            Training sessions in the morning, {hackathon.trainingHours},{" "}
+            Training sessions, {hackathon.trainingHours},{" "}
             {hackathon.timeZoneLabel}.
             {hackathonSessions.some(
               ({ online }) => online && !hasEnded(online.endsAt),
-            ) && " The training links are for Saturday, December 26."}
+            ) && " The training links are for Saturday, December 26. The program is running 2 hours late, and these are the new times."}
           </p>
           <ol>
             {hackathonSessions.map(({ time, topic, trainers, icon, online }) => (

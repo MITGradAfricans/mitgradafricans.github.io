@@ -40,13 +40,6 @@ export type JudgingCriterion = {
 /** Sessions on Teams that are not part of the training, in time order. */
 export const onlineSessions: OnlineSession[] = [
   {
-    title: "Questions, recap and moving into teams",
-    titleFr: "Questions, synthèse et transition vers le travail en équipes",
-    when: "Saturday, December 26, 2:30 PM – 3:00 PM",
-    endsAt: "2026-12-26T15:00:00+02:00",
-    url: "https://events.teams.microsoft.com/event/61bfbb8b-5229-4bb1-aa1c-47bda1853aec@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
-  },
-  {
     title: "Pitches, jury, prizes and closing",
     titleFr: "Pitchs, jury, délibération, prix et clôture",
     when: "Sunday, December 27, 3:30 PM – 6:00 PM",
@@ -64,7 +57,7 @@ export const hackathon = {
   city: "Bujumbura",
   hours: ["Dec 26: 08:00 AM – 5:00 PM", "Dec 27: 08:00 AM – 6:00 PM"],
   timeZoneLabel: "Bujumbura time (UTC+2)",
-  trainingHours: "11:00 AM – 3:00 PM",
+  trainingHours: "11:00 AM – 2:30 PM",
   venue: "Ngagara 4, Africa Boulevard No. 2, Bujumbura",
   spots: 30,
   partners: ["Wonder Burundi Initiatives", "MIT AGA"],

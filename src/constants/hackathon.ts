@@ -113,7 +113,7 @@ export const hackathonSessions: HackathonSession[] = [
     trainers: "Josué & Dally",
     icon: "fa-wifi",
     online: {
-      url: "https://events.teams.microsoft.com/event/696e395a-573d-4c10-a533-7a0d063f2881@64afd9ba-0ecf-4acf-bc36-935f6235ba8b?source=copyLinkLegacyShareLinkDialog",
+      url: "https://teams.microsoft.com/meet/279025529214540?p=dz8S4PrZs5vyQn3pPn",
       endsAt: "2026-12-26T11:00:00+02:00",
     },
   },
@@ -123,7 +123,7 @@ export const hackathonSessions: HackathonSession[] = [
     trainers: "Carmel",
     icon: "fa-chart-line",
     online: {
-      url: "https://events.teams.microsoft.com/event/3fc11964-7610-4ed4-a764-8b9fb765ac1a@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+      url: "https://teams.microsoft.com/meet/2871680847151228?p=pnMcw3DULw5OTQ24QB",
       endsAt: "2026-12-26T12:00:00+02:00",
     },
   },
@@ -133,7 +133,7 @@ export const hackathonSessions: HackathonSession[] = [
     trainers: "Hori",
     icon: "fa-seedling",
     online: {
-      url: "https://events.teams.microsoft.com/event/f3d29300-baf8-48a2-af42-cfe049e99a94@64afd9ba-0ecf-4acf-bc36-935f6235ba8b",
+      url: "https://teams.microsoft.com/meet/254974501521399?p=XXwlqkskFCV9X9UkKi",
       endsAt: "2026-12-26T12:30:00+02:00",
     },
   },

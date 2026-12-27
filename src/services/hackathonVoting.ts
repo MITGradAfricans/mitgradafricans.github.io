@@ -35,6 +35,19 @@ export type SaveResult =
   | { status: "saved" | "wrong_role" | "unknown_team" | VotingBlock }
   | { status: "invalid_scores"; fields: CriterionKey[] };
 
+export type JudgeSession = { status: "signed_in"; code: string; name: string };
+
+/** Why a judge can't sign in or change their password. */
+export type LoginBlock =
+  | "login_not_recognised"
+  | "locked"
+  | "password_length"
+  | "password_not_new";
+
+export type LoginResult =
+  | JudgeSession
+  | { status: "must_change_password" | LoginBlock };
+
 export type HackathonResults = {
   ranking: { team: string; score: number; rank: number }[];
   peoples_choice: string[];
@@ -73,6 +86,29 @@ async function call<T>(name: string, body: object = {}): Promise<T> {
   }
 }
 
+/** The returned code opens the judge's ballot. Signing in again replaces it. */
+export function signInJudge(
+  userId: string,
+  password: string,
+): Promise<LoginResult> {
+  return call("hackathon_judge_login", {
+    p_user_id: userId,
+    p_password: password,
+  });
+}
+
+export function changeJudgePassword(
+  userId: string,
+  password: string,
+  newPassword: string,
+): Promise<LoginResult> {
+  return call("hackathon_judge_change_password", {
+    p_user_id: userId,
+    p_password: password,
+    p_new_password: newPassword,
+  });
+}
+
 export function loadBallot(
   code: string,
 ): Promise<OpenBallot | { status: VotingBlock }> {
@@ -98,7 +134,10 @@ export function submitFavourite(
   code: string,
   teamId: number,
 ): Promise<SaveResult> {
-  return call("hackathon_submit_favourite", { p_code: code, p_team_id: teamId });
+  return call("hackathon_submit_favourite", {
+    p_code: code,
+    p_team_id: teamId,
+  });
 }
 
 /** Null until organisers publish. */

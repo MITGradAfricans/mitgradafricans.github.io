@@ -43,18 +43,30 @@ Replacing a judge's code changes the hash on the same voter record, so saved sco
 
 *Alternative:* email sign-in. Supabase's built-in email is currently limited to 2 messages an hour for the whole project, so it would need a separate mail provider. It would also collect personal data and fail for anyone who can't open their inbox at the venue.
 
-### 3. The database is reachable only through four functions
+**Judges have since moved to a user ID and password**, at the organisers' request. The first password is temporary and must be replaced. This lives in the same database (`supabase/hackathon_judge_login.sql`) instead of Supabase Auth, which needs an email address for each judge and the project's secret key to create accounts.
+
+- Passwords are stored as bcrypt hashes. Five wrong passwords lock the user ID for two minutes, and each ID ends in four random digits so strangers can't easily lock a judge out.
+- A temporary password returns only "must change password". The database gives access to the ballot after the change, so the rule can't be skipped by calling it directly.
+- Signing in creates a fresh random code on the judge's existing voter record. The page uses it for the ballot functions, which did not have to change. The previous code stops working, so a judge is signed in on one device at a time.
+- The page keeps the code in memory only. Reloading the page means signing in again.
+- Judge codes stop working, and the functions that created them are removed.
+
+Audience members keep their paper codes: no account is needed for a single vote.
+
+### 3. The database is reachable only through six functions
 
 The tables have row-level security on with no policies, and the public roles `anon` and `authenticated` have no rights on them. The page can call only these functions:
 
 | Function | Purpose |
 | --- | --- |
 | `hackathon_ballot(code)` | Returns the role, voting state, teams and the voter's own saved ballot |
+| `hackathon_judge_login(user ID, password)` | Signs a judge in, or asks for a new password |
+| `hackathon_judge_change_password(user ID, password, new password)` | Replaces the password and signs the judge in |
 | `hackathon_submit_scores(code, team, four scores)` | Saves or replaces one judge's scores for one team |
 | `hackathon_submit_favourite(code, team)` | Saves or replaces one audience vote |
 | `hackathon_results()` | Returns team names, judge scores, ranks and the People's Choice winner names, or nothing until published. Never returns vote counts |
 
-They run as `security definer` with an empty `search_path` and fully qualified names. Execute rights are revoked from `public`, `anon` and `authenticated` for every function first, because Postgres and Supabase grant them by default. Then `anon` gets execute on these four only. Each function checks the code, role and voting state itself.
+They run as `security definer` with an empty `search_path` and fully qualified names. Execute rights are revoked from `public`, `anon` and `authenticated` for every function first, because Postgres and Supabase grant them by default. Then `anon` gets execute on these six only. Each function checks the code, role and voting state itself.
 
 Organiser functions (create, replace or cancel codes, open, close, publish, check progress, reset) get no public grant and run only from the dashboard.
 
@@ -67,6 +79,7 @@ The page makes four kinds of request, which `fetch` handles in one small service
 - `hackathon_state`: a single row with `not_open`, `open`, `closed` or `published`
 - `hackathon_teams`: name, short description
 - `hackathon_voters`: code hash, role, active flag, and a label for judges only
+- `hackathon_logins`: one row per judge with the user ID, password hash, whether it must be changed, and failed attempts
 - `hackathon_scores`: voter, team and four whole-number columns, each checked to be 1–10; unique on voter and team
 - `hackathon_favourites`: voter and team; unique on voter
 - `hackathon_published`: the final results, written once at publication
@@ -116,7 +129,7 @@ The logo has white lettering on its own teal background, so it keeps that backgr
 
 - **Voting is not ready in time** → The event page ships first. Voting must pass a full rehearsal by the evening of December 26. If it doesn't, use paper score sheets with the same four criteria and a spreadsheet for the totals.
 - **Weak internet at the venue** → Entries stay on screen when saving fails, and retries are safe. Keep paper score sheets on hand in any case.
-- **A lost or shared code** → Organisers replace a judge's code or cancel any code they can identify. A lost audience code is a lost vote. Anyone holding a code can use it, so judge codes are handed over in person.
+- **A lost or shared code** → Organisers give a judge a new temporary password, or cancel any code they can identify. A lost audience code is a lost vote. Anyone holding a code can use it, so judges' slips are handed over in person.
 - **The rehearsal shows made-up results on the live site** → Name the teams "TEST 1" and so on, publish only long enough to check, then reset straight away.
 - **Code guessing** → Codes are too long to guess in practice. There is no separate rate limit.
 - **Teams vote for themselves in People's Choice** → Accepted. It is a separate award, and organisers can announce that rule.

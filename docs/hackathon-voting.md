@@ -60,7 +60,7 @@ select * from hackathon_create_audience_codes(30);
 
 ### 5. Create the admin's login
 
-The admin runs the vote from the website, without Supabase. They can't be a judge, and they never see any scores:
+The admin runs the vote from the website, without Supabase, and never sees any scores. You can have more than one admin. An admin should not also be a judge; see the one exception below.
 
 ```sql
 select * from hackathon_set_admin_login('Admin name');
@@ -74,6 +74,14 @@ On that page, the admin can add and remove teams before voting opens, see which 
 
 ```sql
 select * from hackathon_admin_log order by id;
+```
+
+**Exception for this event:** Jonas is a judge and also an admin, with the same rights as the first admin. Jonas has two separate logins: "Jonas" on the voting page, and "Admin Jonas" on the admin page. Tell the other judges, and agree which admin opens, closes and publishes the vote.
+
+To withdraw that admin login without touching the judge login or its scores:
+
+```sql
+select hackathon_cancel_judge('Admin Jonas');
 ```
 
 ### 6. Print the slips
@@ -110,6 +118,8 @@ The admin does all of this with the buttons at **aga.mit.edu/#/hackathon/admin**
 | 2. See who still has to score | `select * from hackathon_progress();` |
 | 3. Close voting, once every judge has finished | `select hackathon_close();` |
 | 4. Publish the results | `select hackathon_publish();` |
+
+**Before you publish, have someone who is not a judge read the record of admin actions** with `select * from hackathon_admin_log order by id;`. Look for `reset_judge` lines that nobody asked for, because an admin could use a new password to sign in as that judge.
 
 **Publishing is final.** The results appear on the website straight away, and you can't reopen voting or change them afterwards.
 

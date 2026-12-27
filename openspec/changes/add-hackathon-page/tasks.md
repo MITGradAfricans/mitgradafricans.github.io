@@ -86,7 +86,14 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 ## 9. French
 
 - [x] 9.1 Add French to the voting, sign-in, admin and results screens with a language button; verify the whole vote in French against a local database, including refusals, a lost connection, switching with unsaved scores, and 320, 375, 800 and 1280 pixels, and rerun the English admin and sign-in checks
-- [ ] 9.2 Open the pull request, and check both languages on the live site after it is merged, before the closing session at 3:30 PM on December 27
+- [x] 9.2 Open the pull request, and check both languages on the live site after it is merged, before the closing session at 3:30 PM on December 27
+
+## 10. Jonas as second admin
+
+- [x] 10.1 Extend `supabase/hackathon_admin_test.sql` with a judge who has a second login as admin, and a second admin; verify on a local database that both sessions work at once, the judge login can't run admin actions, the admin login can't score, the record names the admin login, and cancelling it keeps the judge login and scores
+- [x] 10.2 In `docs/hackathon-voting.md`, replace "They can't be a judge" with the rule and its one exception, and add the check of the admin record before publishing and the command that withdraws the login; verify that the commands run on the local database
+- [x] 10.3 With the organisers' approval, before voting opens, create the login "Admin Jonas" on the hosted project and save it in private English and French files outside the repo; verify that it must choose a new password, and that every other login, the teams and the voting state are unchanged
+- [x] 10.4 Open the pull request; it changes only the test, the guide and this plan, so the website stays the same
 
 ## Workflow follow-up
 

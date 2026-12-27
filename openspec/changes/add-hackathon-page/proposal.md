@@ -14,6 +14,7 @@ AGA is partnering with Wonder Burundi Initiatives on the Agritech & AI Hackathon
   - **Judges** score every team on the four criteria. These scores decide the winner.
   - **Audience members** pick one favourite team. This decides a separate People's Choice award.
 - Keep all scores and votes private until organisers publish the results, then show them on the hackathon page.
+- Add an admin page, so an admin can run the vote from the website. Kaneza Marie Stessy is the admin. As an exception for this event, Jonas is the second admin, with the same rights, and stays a judge.
 - Add a hosted database to store teams, codes, scores and votes. This is the site's first backend service.
 
 The event page and the voting page ship in separate pull requests, so the event page can go live without waiting for voting.

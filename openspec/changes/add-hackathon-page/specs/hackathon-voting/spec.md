@@ -57,24 +57,24 @@ An admin SHALL be able to run the vote from the website after signing in with a 
 - **WHEN** organisers read the record in the database
 - **THEN** they see every completed admin action with its time and the admin's name
 
-### Requirement: Judge who is also an admin
-An admin SHALL NOT also be a judge, with one exception agreed by the organisers for this event: Jonas is a judge and the second admin, with the same admin rights as the first. Jonas SHALL have a separate login for each role, and the record of admin actions SHALL show which ones were done with Jonas's admin login.
+### Requirement: Admins and judges are different people
+A person SHALL NOT be both a judge and an admin. When organisers move someone from one role to the other, the login for the earlier role MUST stop working. There MAY be more than one admin, with the same rights.
 
-#### Scenario: Jonas uses both roles
-- **WHEN** Jonas is signed in as a judge and signs in to the admin page with the admin login
-- **THEN** both sessions keep working, and neither login gains the rights of the other
+#### Scenario: Judge becomes an admin
+- **WHEN** organisers cancel the judge login of someone who is now an admin
+- **THEN** that login and any open session stop working, scores saved with it don't count, and the admin login keeps working
+
+#### Scenario: Another judge takes the place
+- **WHEN** organisers create a login for a new judge before results are published
+- **THEN** that judge can sign in and score every team, and the other judges' logins and scores are unchanged
 
 #### Scenario: Two admins at the same time
-- **WHEN** Jonas and Kaneza Marie Stessy are both signed in to the admin page
+- **WHEN** both admins are signed in to the admin page
 - **THEN** both can run the vote, and each sees the other's changes after pressing Refresh
 
-#### Scenario: Organisers check for a conflict of interest
+#### Scenario: Organisers check who did what
 - **WHEN** organisers read the record of admin actions before publishing
-- **THEN** each action done with Jonas's admin login is listed under "Admin Jonas" with its time, including any new password given to another judge
-
-#### Scenario: Organisers end the exception
-- **WHEN** organisers cancel Jonas's admin login
-- **THEN** it stops working at once, and Jonas's judge login and scores are kept
+- **THEN** each action is listed with its time and the name of the admin who did it
 
 ### Requirement: Voting codes
 The system SHALL require a personal voting code for each audience vote. Each code SHALL belong to one audience member and be impractical to guess. Organisers SHALL be able to cancel a code or a judge.

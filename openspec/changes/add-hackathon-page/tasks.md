@@ -73,8 +73,15 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 
 - [x] 7.1 Write `supabase/hackathon_judge_login.sql` with user IDs, temporary passwords that must be replaced, lockout after five wrong passwords, and no remaining judge codes; verify with `supabase/hackathon_judge_login_test.sql` on a local database
 - [x] 7.2 Add the judge sign-in and new-password screens to the voting page; verify the whole flow against a local database, including wrong passwords, a second device, a lost connection, audience codes, and 320, 375, 800 and 1280 pixels
-- [ ] 7.3 With the organisers' approval, run both SQL files on the hosted project and create the four judges' logins; verify that the old judge codes are refused and the four judges are kept
-- [ ] 7.4 Open the pull request, and check a test judge's sign-in, password change and scoring on the live site after it is merged, before the closing session at 3:30 PM on December 27
+- [x] 7.3 With the organisers' approval, run both SQL files on the hosted project and create the four judges' logins; verify that the old judge codes are refused and the four judges are kept
+- [x] 7.4 Open the pull request, and check a test judge's sign-in, password change and scoring on the live site after it is merged, before the closing session at 3:30 PM on December 27
+
+## 8. Admin page
+
+- [x] 8.1 Write `supabase/hackathon_admin.sql` with an admin role, the overview, the actions and a record of them; verify with `supabase/hackathon_admin_test.sql` on a local database that starts with existing judges, one of them removed and one with a chosen password
+- [x] 8.2 Add the admin page; verify the whole vote against a local database, from adding teams to published results, including refusals, a new password for a judge, a second device, a lost connection, and 320, 375, 800 and 1280 pixels, and rerun the judge sign-in checks
+- [ ] 8.3 With the organisers' approval, run both SQL files on the hosted project and create the admin's login; verify that the judges and their passwords are kept
+- [ ] 8.4 Open the pull request, and check the admin sign-in on the live site after it is merged, before the closing session at 3:30 PM on December 27
 
 ## Workflow follow-up
 

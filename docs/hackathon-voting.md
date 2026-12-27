@@ -11,7 +11,7 @@ Judges and organisers should be different people, because organisers can see and
 1. Sign in to [Supabase](https://supabase.com/dashboard) with the AGA account and create a project. Keep the database password somewhere safe.
 2. Open **SQL Editor**, paste in everything from [`supabase/hackathon.sql`](../supabase/hackathon.sql), and press **Run**.
 3. Start a new query, paste in everything from [`supabase/hackathon_test.sql`](../supabase/hackathon_test.sql), and press **Run**. You should see **All hackathon voting tests passed**. If you see an error, stop and ask a site maintainer.
-4. Do the same with [`supabase/hackathon_judge_login.sql`](../supabase/hackathon_judge_login.sql), then [`supabase/hackathon_judge_login_test.sql`](../supabase/hackathon_judge_login_test.sql). You should see **All judge login tests passed**.
+4. Do the same with [`supabase/hackathon_judge_login.sql`](../supabase/hackathon_judge_login.sql), then [`supabase/hackathon_judge_login_test.sql`](../supabase/hackathon_judge_login_test.sql). You should see **All judge login tests passed**. Then do the same with [`supabase/hackathon_admin.sql`](../supabase/hackathon_admin.sql) and [`supabase/hackathon_admin_test.sql`](../supabase/hackathon_admin_test.sql), which should say **All admin tests passed**.
 5. Send a site maintainer the **Project URL** and the **publishable key** from the project's API settings, so they can connect the website. Never send anyone the secret key or the database password.
 
 Supabase may warn that a query is destructive before it runs these files. That is expected on a new, empty project, so confirm and run it.
@@ -58,7 +58,25 @@ Audience codes, one per person. Change 30 to the number you need, up to 100 at a
 select * from hackathon_create_audience_codes(30);
 ```
 
-### 5. Print the slips
+### 5. Create the admin's login
+
+The admin runs the vote from the website, without Supabase. They can't be a judge, and they never see any scores:
+
+```sql
+select * from hackathon_set_admin_login('Admin name');
+```
+
+Give them the user ID and temporary password privately. They sign in at **aga.mit.edu/#/hackathon/admin** and choose their own password. The same command gives them a new temporary password if they forget it.
+
+On that page, the admin can add and remove teams before voting opens, see which judges have finished, open, close and publish the vote, and give a judge a new temporary password.
+
+**Choose someone you trust.** An admin who gives a judge a new temporary password could use it to sign in as that judge. Every action is recorded with the time, so you can check:
+
+```sql
+select * from hackathon_admin_log order by id;
+```
+
+### 6. Print the slips
 
 Put one code on each audience slip:
 
@@ -82,7 +100,7 @@ Also print paper score sheets as a backup.
 
 **Open voting only when you know which teams are presenting.** Delete any team that has dropped out first.
 
-Run these one at a time in the SQL Editor.
+The admin does all of this with the buttons at **aga.mit.edu/#/hackathon/admin**. If that page isn't working, run these one at a time in the SQL Editor instead.
 
 | Step | Run this |
 | --- | --- |
@@ -100,7 +118,7 @@ If two teams tie, they share a rank. Agree beforehand how you will break a tie f
 | Problem | What to do |
 | --- | --- |
 | You closed voting too early | `select hackathon_open();` All saved votes are kept. |
-| A judge forgot their password | `select * from hackathon_set_judge_login('Judge name');` This gives them a new temporary password. Their user ID and scores are kept. **Check the spelling: a new name creates a new judge.** |
+| A judge forgot their password | The admin presses **New password** beside their name. Or run `select * from hackathon_set_judge_login('Judge name');` This gives them a new temporary password. Their user ID and scores are kept. **Check the spelling: a new name creates a new judge.** |
 | A judge is locked out after five wrong passwords | Wait two minutes, or give them a new temporary password as above. |
 | A judge sees "You are no longer signed in here" | They signed in on another device, or their password was reset. They sign out and sign in again. Saved scores are kept. |
 | You want to know which judges haven't changed their password | `select judge_name from hackathon_logins join hackathon_voters on id = voter_id where active and must_change;` |

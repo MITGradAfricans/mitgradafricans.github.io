@@ -17,8 +17,10 @@ const LOGIN_MESSAGES: Record<LoginBlock, string> = {
 };
 
 function JudgeSignIn({
+  title = "Judge sign-in",
   onSignedIn,
 }: {
+  title?: string;
   onSignedIn: (session: JudgeSession) => Promise<void>;
 }) {
   const [userId, setUserId] = useState("");
@@ -79,12 +81,12 @@ function JudgeSignIn({
   return (
     <form className="vote-card vote-login" onSubmit={submit} noValidate>
       <h2 ref={headingRef} tabIndex={-1}>
-        {mustChange ? "Choose a new password" : "Judge sign-in"}
+        {mustChange ? "Choose a new password" : title}
       </h2>
       {mustChange ? (
         <>
           <p id="new-password-help">
-            Before you can vote, replace your temporary password with one that
+            Before you continue, replace your temporary password with one that
             only you know. Use at least 8 characters.
           </p>
           <input

@@ -2,10 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import HeroSection from "../components/HeroSection";
+import JudgeSignIn from "../components/JudgeSignIn";
 import { judgingCriteria } from "../constants/hackathon";
 import {
   CriterionKey,
   isVotingConfigured,
+  JudgeSession,
   loadBallot,
   OpenBallot,
   SaveResult,
@@ -29,10 +31,12 @@ const BLOCK_MESSAGES: Record<VotingBlock, string> = {
 const NOT_SAVED =
   "Not saved. We couldn't confirm it with the voting service. Your choices are still here, so check your connection and try again.";
 
-function describeProblem(result: SaveResult): string {
+function describeProblem(result: SaveResult, isJudge: boolean): string {
   switch (result.status) {
     case "code_not_recognised":
-      return "Not saved. Your code no longer works. Please ask an organiser.";
+      return isJudge
+        ? "Not saved. You are no longer signed in here, because you signed in again somewhere else or your password was reset. Sign out below, then sign in again."
+        : "Not saved. Your code no longer works. Please ask an organiser.";
     case "not_open":
     case "closed":
     case "published":
@@ -89,7 +93,7 @@ function TeamScoreForm({
         setMissing(result.fields);
         setProblem("Not saved. Check the scores marked below.");
       } else {
-        setProblem(describeProblem(result));
+        setProblem(describeProblem(result, true));
       }
     } catch {
       setProblem(NOT_SAVED);
@@ -153,12 +157,19 @@ function TeamScoreForm({
         );
       })}
       <div className="vote-actions">
-        <button type="submit" className="btn vote-button" aria-disabled={saving}>
+        <button
+          type="submit"
+          className="btn vote-button"
+          aria-disabled={saving}
+        >
           {saving ? "Saving…" : `Save scores for ${team.name}`}
         </button>
         <p role="status">
           {!saving && isSaved && "✓ Saved"}
-          {!saving && saved && !isSaved && "You have changes that aren't saved."}
+          {!saving &&
+            saved &&
+            !isSaved &&
+            "You have changes that aren't saved."}
         </p>
       </div>
     </form>
@@ -225,7 +236,7 @@ function AudienceBallot({
     try {
       const result = await submitFavourite(code, choice);
       if (result.status === "saved") setSavedId(choice);
-      else setProblem(describeProblem(result));
+      else setProblem(describeProblem(result, false));
     } catch {
       setProblem(NOT_SAVED);
     } finally {
@@ -263,12 +274,19 @@ function AudienceBallot({
         {problem && <p className="vote-problem">{problem}</p>}
       </div>
       <div className="vote-actions">
-        <button type="submit" className="btn vote-button" aria-disabled={saving}>
+        <button
+          type="submit"
+          className="btn vote-button"
+          aria-disabled={saving}
+        >
           {saving ? "Saving…" : "Save my vote"}
         </button>
         <p role="status">
           {!saving && savedTeam && `✓ Your saved vote: ${savedTeam.name}`}
-          {!saving && savedTeam && choice !== savedId && " (change not saved yet)"}
+          {!saving &&
+            savedTeam &&
+            choice !== savedId &&
+            " (change not saved yet)"}
         </p>
       </div>
     </form>
@@ -279,13 +297,49 @@ function Voting() {
   const [input, setInput] = useState("");
   const [code, setCode] = useState("");
   const [ballot, setBallot] = useState<OpenBallot | null>(null);
+  const [asJudge, setAsJudge] = useState(false);
+  const [judge, setJudge] = useState<JudgeSession | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (ballot) headingRef.current?.focus();
-  }, [ballot]);
+    if (ballot || judge) headingRef.current?.focus();
+  }, [ballot, judge]);
+
+  const openBallot = async (entered: string) => {
+    setMessage("");
+    setLoading(true);
+    try {
+      const result = await loadBallot(entered);
+      if (result.status === "open") {
+        setCode(entered);
+        setBallot(result);
+      } else {
+        setMessage(
+          asJudge && result.status === "not_open"
+            ? "Voting has not opened yet. Check again when the organisers say it is open."
+            : asJudge && result.status === "code_not_recognised"
+              ? "You are no longer signed in here. Sign out below, then sign in again."
+              : BLOCK_MESSAGES[result.status],
+        );
+      }
+    } catch {
+      setMessage(
+        "We couldn't reach the voting service. Check your connection and try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const leave = () => {
+    setBallot(null);
+    setJudge(null);
+    setCode("");
+    setInput("");
+    setMessage("");
+  };
 
   const enterCode = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -296,23 +350,7 @@ function Voting() {
       return;
     }
 
-    setMessage("");
-    setLoading(true);
-    try {
-      const result = await loadBallot(entered);
-      if (result.status === "open") {
-        setCode(entered);
-        setBallot(result);
-      } else {
-        setMessage(BLOCK_MESSAGES[result.status]);
-      }
-    } catch {
-      setMessage(
-        "We couldn't reach the voting service. Check your connection and try again.",
-      );
-    } finally {
-      setLoading(false);
-    }
+    await openBallot(entered);
   };
 
   if (!isVotingConfigured) {
@@ -327,52 +365,106 @@ function Voting() {
     return (
       <>
         <h2 ref={headingRef} tabIndex={-1}>
-          {ballot.role === "judge" ? "Score the teams" : "Choose your favourite"}
+          {ballot.role === "judge"
+            ? "Score the teams"
+            : "Choose your favourite"}
         </h2>
         {ballot.role === "judge" ? (
           <JudgeBallot code={code} ballot={ballot} />
         ) : (
           <AudienceBallot code={code} ballot={ballot} />
         )}
+        <button type="button" className="vote-link-button" onClick={leave}>
+          {judge ? "Sign out" : "Finish and use a different code"}
+        </button>
+      </>
+    );
+  }
+
+  if (judge) {
+    return (
+      <div className="vote-card">
+        <h2 ref={headingRef} tabIndex={-1}>
+          You are signed in as {judge.name}
+        </h2>
+        <div role="status">{message && <p>{message}</p>}</div>
+        <div className="vote-actions">
+          <button
+            type="button"
+            className="btn vote-button"
+            aria-disabled={loading}
+            onClick={() => !loading && openBallot(judge.code)}
+          >
+            {loading ? "Checking…" : "Check again"}
+          </button>
+          <button type="button" className="vote-link-button" onClick={leave}>
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (asJudge) {
+    return (
+      <>
+        <JudgeSignIn
+          onSignedIn={async (session) => {
+            setJudge(session);
+            await openBallot(session.code);
+          }}
+        />
         <button
           type="button"
           className="vote-link-button"
-          onClick={() => {
-            setBallot(null);
-            setCode("");
-            setInput("");
-          }}
+          onClick={() => setAsJudge(false)}
         >
-          Finish and use a different code
+          I have an audience code
         </button>
       </>
     );
   }
 
   return (
-    <form className="vote-card" onSubmit={enterCode} noValidate>
-      <label htmlFor="vote-code">Your voting code</label>
-      <p id="vote-code-help">
-        It's on the slip you were given, and looks like ABCDE-FGHJK.
-      </p>
-      <input
-        id="vote-code"
-        value={input}
-        onChange={(event) => setInput(event.target.value)}
-        aria-describedby="vote-code-help"
-        autoComplete="off"
-        autoCapitalize="characters"
-        autoCorrect="off"
-        spellCheck={false}
-        maxLength={40}
-      />
-      <div role="alert">
-        {message && <p className="vote-problem">{message}</p>}
-      </div>
-      <button type="submit" className="btn vote-button" aria-disabled={loading}>
-        {loading ? "Checking…" : "Continue"}
+    <>
+      <form className="vote-card" onSubmit={enterCode} noValidate>
+        <label htmlFor="vote-code">Your voting code</label>
+        <p id="vote-code-help">
+          It's on the slip you were given, and looks like ABCDE-FGHJK.
+        </p>
+        <input
+          id="vote-code"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          aria-describedby="vote-code-help"
+          autoComplete="off"
+          autoCapitalize="characters"
+          autoCorrect="off"
+          spellCheck={false}
+          maxLength={40}
+        />
+        <div role="alert">
+          {message && <p className="vote-problem">{message}</p>}
+        </div>
+        <button
+          type="submit"
+          className="btn vote-button"
+          aria-disabled={loading}
+        >
+          {loading ? "Checking…" : "Continue"}
+        </button>
+      </form>
+      <button
+        type="button"
+        className="vote-link-button"
+        onClick={() => {
+          setMessage("");
+          setAsJudge(true);
+        }}
+      >
+        I'm a judge: sign in
       </button>
-    </form>
+    </>
   );
 }
 

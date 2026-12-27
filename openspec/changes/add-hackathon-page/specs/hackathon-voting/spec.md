@@ -6,12 +6,40 @@ Lets judges score hackathon teams and the audience choose a favourite, keeps eve
 
 ## ADDED Requirements
 
+### Requirement: Judge sign-in
+A judge SHALL sign in with a user ID and password. Organisers SHALL give each judge a temporary password, and the judge MUST replace it before they can see a ballot or save a score. This MUST be enforced where votes are stored, not only on the page. Passwords MUST NOT be stored in readable form.
+
+#### Scenario: First sign-in
+- **WHEN** a judge signs in with their temporary password
+- **THEN** they are asked to choose a new password, and see no ballot until they have done so
+
+#### Scenario: New password is not acceptable
+- **WHEN** a judge chooses a password that is shorter than 8 characters, longer than 72 bytes, or the same as the temporary password or their user ID
+- **THEN** the system refuses it and says why
+
+#### Scenario: Later sign-in
+- **WHEN** a judge signs in with the password they chose
+- **THEN** they see their ballot with all saved scores, or are told that voting has not opened yet
+
+#### Scenario: Wrong user ID or password
+- **WHEN** someone enters an unknown user ID or a wrong password
+- **THEN** they see the same message in both cases, and no ballot
+- **AND** after five wrong passwords in a row, that user ID is locked for two minutes
+
+#### Scenario: Judge signs in on a second device
+- **WHEN** a signed-in judge signs in somewhere else
+- **THEN** the first device can no longer save scores, and says so
+
+#### Scenario: Judge forgets their password
+- **WHEN** organisers give a judge a new temporary password
+- **THEN** the old password and any open session stop working, and the saved scores are kept
+
 ### Requirement: Voting codes
-The system SHALL require a personal voting code to vote. Each code SHALL belong to one voter, be either a judge code or an audience code, and be impractical to guess. Organisers SHALL be able to cancel a code.
+The system SHALL require a personal voting code for each audience vote. Each code SHALL belong to one audience member and be impractical to guess. Organisers SHALL be able to cancel a code or a judge.
 
 #### Scenario: Valid code
 - **WHEN** a voter enters a valid code while voting is open
-- **THEN** they see the ballot for their role: scoring for a judge, or choosing a favourite for an audience member
+- **THEN** they see the ballot for choosing a favourite team
 
 #### Scenario: Unknown or cancelled code
 - **WHEN** someone enters a code that does not exist or was cancelled
@@ -21,13 +49,9 @@ The system SHALL require a personal voting code to vote. Each code SHALL belong 
 - **WHEN** a voter types a valid code in lower case, or with spaces or hyphens
 - **THEN** the system accepts it
 
-#### Scenario: Votes from a cancelled code
-- **WHEN** organisers cancel a code before publication
-- **THEN** scores or votes already saved with that code are left out of the results
-
-#### Scenario: Judge loses their code
-- **WHEN** organisers replace a judge's code
-- **THEN** the old code stops working, and the new code opens the same ballot with all saved scores
+#### Scenario: Votes from a cancelled code or judge
+- **WHEN** organisers cancel a code or a judge before publication
+- **THEN** the scores or votes already saved by them are left out of the results
 
 #### Scenario: Audience code used to score
 - **WHEN** a request tries to submit judge scores with an audience code
@@ -38,7 +62,7 @@ The hackathon page SHALL link to the voting page, and the voting page SHALL have
 
 #### Scenario: Voter has a paper code
 - **WHEN** a voter opens the printed address or follows the link on the hackathon page
-- **THEN** they reach the place to enter their code
+- **THEN** they reach the place to enter an audience code, with a way to the judge sign-in
 
 ### Requirement: Judge scoring
 A judge SHALL score each team on all four judging criteria, using whole numbers from 1 to 10. The system SHALL accept a team's scores only when all four are present and valid.
@@ -52,7 +76,7 @@ A judge SHALL score each team on all four judging criteria, using whole numbers 
 - **THEN** the system stores nothing for that team, and shows which score needs fixing
 
 #### Scenario: Judge returns later
-- **WHEN** a judge enters their code again while voting is open
+- **WHEN** a judge signs in again while voting is open
 - **THEN** they see the scores they already saved and which teams still need scoring
 
 ### Requirement: Audience vote
@@ -122,7 +146,7 @@ A judge's total for a team SHALL be a score out of 100: each criterion's score d
 - **THEN** they share the same rank, and organisers decide how to break the tie
 
 ### Requirement: Private until published
-Scores, votes, totals and voting codes MUST NOT be available to the public before organisers publish the results. After publication, only each team's judge score and rank, and the name of the People's Choice winner or joint winners, SHALL be public. Audience vote counts MUST NOT be public.
+Scores, votes, totals, voting codes, user IDs and passwords MUST NOT be available to the public before organisers publish the results. After publication, only each team's judge score and rank, and the name of the People's Choice winner or joint winners, SHALL be public. Audience vote counts MUST NOT be public.
 
 #### Scenario: Someone looks for early results
 - **WHEN** anyone without organiser access requests results before publication, from the page or directly from the voting service
@@ -168,7 +192,7 @@ Published results SHALL stay visible on the hackathon page after the voting serv
 - **THEN** the published results still appear
 
 ### Requirement: Minimal personal data
-The system SHALL NOT ask voters for their name, email or phone number. Organisers SHALL be able to see which judge a code belongs to, and MUST NOT publish it.
+The system SHALL NOT ask voters for their name, email or phone number. Organisers SHALL be able to see which judge a user ID belongs to, and MUST NOT publish it.
 
 #### Scenario: Audience member votes
 - **WHEN** an audience member votes

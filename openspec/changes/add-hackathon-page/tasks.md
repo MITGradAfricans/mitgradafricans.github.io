@@ -67,7 +67,14 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 6.18 In `src/constants/hackathon.ts`, replace the Teams link of the closing session with https://teams.microsoft.com/meet/2599927561905242?p=y5WBgJJaJRxcWHxAtd and that of the AI session with https://teams.microsoft.com/meet/2773627661229669?p=uyyPFDdAzjl2mpJJp3, keeping all times; verify that the closing button opens its new link until 6:00 PM on December 27, that the AI button has its new link when the clock is set before 10:00 AM on December 26 and is hidden after, and that the other links are unchanged
 - [x] 6.19 Move the whole December 26 program 2 hours later in `src/constants/hackathon.ts` and say so on the page; verify that each button is shown until its session's new end time and the page fits at 320, 375, 800 and 1280 pixels
 - [x] 6.20 Remove the questions and recap session at the organisers' request; verify that the closing session is the only online session shown and the training buttons are unchanged
-- [ ] 6.21 Run `npm run typecheck` and `npm run build`, open the pull request, and check the live site after it is merged, as soon as possible on December 26
+- [x] 6.21 Run `npm run typecheck` and `npm run build`, open the pull request, and check the live site after it is merged, as soon as possible on December 26
+
+## 7. Judge sign-in
+
+- [x] 7.1 Write `supabase/hackathon_judge_login.sql` with user IDs, temporary passwords that must be replaced, lockout after five wrong passwords, and no remaining judge codes; verify with `supabase/hackathon_judge_login_test.sql` on a local database
+- [x] 7.2 Add the judge sign-in and new-password screens to the voting page; verify the whole flow against a local database, including wrong passwords, a second device, a lost connection, audience codes, and 320, 375, 800 and 1280 pixels
+- [ ] 7.3 With the organisers' approval, run both SQL files on the hosted project and create the four judges' logins; verify that the old judge codes are refused and the four judges are kept
+- [ ] 7.4 Open the pull request, and check a test judge's sign-in, password change and scoring on the live site after it is merged, before the closing session at 3:30 PM on December 27
 
 ## Workflow follow-up
 

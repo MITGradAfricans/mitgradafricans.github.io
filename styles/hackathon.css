@@ -371,6 +371,19 @@
   text-transform: uppercase;
 }
 
+.vote-login label {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--hack-navy);
+  font-weight: 700;
+}
+
+/* Show user IDs and passwords exactly as typed. */
+.vote-card.vote-login input {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .vote-card [aria-invalid="true"] {
   border-color: var(--aga-red-dark);
 }

@@ -87,6 +87,21 @@ The hackathon page SHALL link to the voting page, and the voting page SHALL have
 - **WHEN** a voter opens the printed address or follows the link on the hackathon page
 - **THEN** they reach the place to enter an audience code, with a way to the judge sign-in
 
+### Requirement: French and English
+The voting, sign-in, admin and results screens SHALL be available in French and English, with a visible way to switch. Switching MUST NOT lose anything the person has entered or sign them out.
+
+#### Scenario: First visit
+- **WHEN** someone whose browser is set to French opens the voting page
+- **THEN** it appears in French, and in English for any other language
+
+#### Scenario: Switching while voting
+- **WHEN** a judge switches language with scores they have not saved yet
+- **THEN** the text changes, including any message on the screen, and their scores are still there
+
+#### Scenario: Refused admin action
+- **WHEN** the voting service refuses an action while the admin page is in French
+- **THEN** the reason is shown in French
+
 ### Requirement: Judge scoring
 A judge SHALL score each team on all four judging criteria, using whole numbers from 1 to 10. The system SHALL accept a team's scores only when all four are present and valid.
 

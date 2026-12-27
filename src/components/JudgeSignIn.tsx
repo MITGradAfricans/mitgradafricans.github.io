@@ -2,34 +2,25 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   changeJudgePassword,
   JudgeSession,
-  LoginBlock,
   signInJudge,
 } from "../services/hackathonVoting";
-
-const LOGIN_MESSAGES: Record<LoginBlock, string> = {
-  login_not_recognised:
-    "User ID or password not recognised. Check both and try again. If you forgot your password, ask an organiser.",
-  locked:
-    "Too many wrong passwords. Wait two minutes, then try again or ask an organiser.",
-  password_length: "Choose a password with 8 to 72 characters.",
-  password_not_new:
-    "Choose a password that is different from the temporary one and from your user ID.",
-};
+import { Message, useHackathonText } from "./HackathonLanguage";
 
 function JudgeSignIn({
-  title = "Judge sign-in",
+  title,
   onSignedIn,
 }: {
   title?: string;
   onSignedIn: (session: JudgeSession) => Promise<void>;
 }) {
+  const { t } = useHackathonText();
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [mustChange, setMustChange] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [repeated, setRepeated] = useState("");
   const [visible, setVisible] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<Message>(null);
   const [busy, setBusy] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -39,19 +30,19 @@ function JudgeSignIn({
     event.preventDefault();
     if (busy) return;
     if (!mustChange && (!userId.trim() || !password)) {
-      setMessage("Enter your user ID and password.");
+      setMessage({ text: (t) => t.enterLogin });
       return;
     }
     if (mustChange && newPassword.trim().length < 8) {
-      setMessage(LOGIN_MESSAGES.password_length);
+      setMessage({ text: (t) => t.login.password_length });
       return;
     }
     if (mustChange && newPassword !== repeated) {
-      setMessage("The two new passwords are different. Type them again.");
+      setMessage({ text: (t) => t.passwordsDiffer });
       return;
     }
 
-    setMessage("");
+    setMessage(null);
     setBusy(true);
     try {
       const result = mustChange
@@ -63,14 +54,13 @@ function JudgeSignIn({
         setVisible(false);
         setMustChange(true);
       } else {
-        setMessage(LOGIN_MESSAGES[result.status]);
+        const { status } = result;
+        setMessage({ text: (t) => t.login[status] });
       }
     } catch {
-      setMessage(
-        mustChange
-          ? "We couldn't confirm your new password. Check your connection and try again. If that doesn't work, reload the page and sign in with the new password."
-          : "We couldn't reach the voting service. Check your connection and try again.",
-      );
+      setMessage({
+        text: (t) => (mustChange ? t.passwordNotConfirmed : t.notReached),
+      });
     } finally {
       setBusy(false);
     }
@@ -81,14 +71,11 @@ function JudgeSignIn({
   return (
     <form className="vote-card vote-login" onSubmit={submit} noValidate>
       <h2 ref={headingRef} tabIndex={-1}>
-        {mustChange ? "Choose a new password" : title}
+        {mustChange ? t.chooseNewPassword : (title ?? t.judgeSignIn)}
       </h2>
       {mustChange ? (
         <>
-          <p id="new-password-help">
-            Before you continue, replace your temporary password with one that
-            only you know. Use at least 8 characters.
-          </p>
+          <p id="new-password-help">{t.newPasswordHelp}</p>
           <input
             type="text"
             value={userId}
@@ -96,7 +83,7 @@ function JudgeSignIn({
             readOnly
             hidden
           />
-          <label htmlFor="new-password">New password</label>
+          <label htmlFor="new-password">{t.newPassword}</label>
           <input
             id="new-password"
             type={passwordType}
@@ -108,7 +95,7 @@ function JudgeSignIn({
             autoCorrect="off"
             spellCheck={false}
           />
-          <label htmlFor="repeat-password">New password again</label>
+          <label htmlFor="repeat-password">{t.repeatPassword}</label>
           <input
             id="repeat-password"
             type={passwordType}
@@ -122,7 +109,7 @@ function JudgeSignIn({
         </>
       ) : (
         <>
-          <label htmlFor="judge-id">User ID</label>
+          <label htmlFor="judge-id">{t.userId}</label>
           <input
             id="judge-id"
             type="text"
@@ -133,7 +120,7 @@ function JudgeSignIn({
             autoCorrect="off"
             spellCheck={false}
           />
-          <label htmlFor="judge-password">Password</label>
+          <label htmlFor="judge-password">{t.password}</label>
           <input
             id="judge-password"
             type={passwordType}
@@ -151,14 +138,14 @@ function JudgeSignIn({
         className="vote-link-button"
         onClick={() => setVisible((current) => !current)}
       >
-        {visible ? "Hide password" : "Show password"}
+        {visible ? t.hidePassword : t.showPassword}
       </button>
       <div role="alert">
-        {message && <p className="vote-problem">{message}</p>}
+        {message && <p className="vote-problem">{message.text(t)}</p>}
       </div>
       <div className="vote-actions">
         <button type="submit" className="btn vote-button" aria-disabled={busy}>
-          {busy ? "Checking…" : mustChange ? "Save and continue" : "Sign in"}
+          {busy ? t.checking : mustChange ? t.saveAndContinue : t.signIn}
         </button>
       </div>
     </form>

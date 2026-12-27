@@ -94,6 +94,8 @@ Give each judge their own slip in person:
 
 Judges can sign in and change their password before voting opens. Each judge is signed in on one device at a time. Hand out audience slips without writing down who got which one, so votes stay private. Keep any spare slips locked away, because anyone with a code can vote.
 
+The voting, admin and results screens are in French and English, with a **Français / English** button at the top. They start in the browser's language. In French, the judges' button is **Je suis juge : me connecter**. Team names and descriptions appear exactly as the admin typed them.
+
 Also print paper score sheets as a backup.
 
 ## On the day

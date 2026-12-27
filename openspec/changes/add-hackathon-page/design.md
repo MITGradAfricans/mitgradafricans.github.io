@@ -53,7 +53,16 @@ Replacing a judge's code changes the hash on the same voter record, so saved sco
 
 Audience members keep their paper codes: no account is needed for a single vote.
 
-**An admin runs the vote from the website**, at `/#/hackathon/admin`, at the organisers' request (`supabase/hackathon_admin.sql`). The admin is another role on the voter record and signs in exactly like a judge. Two functions serve the page: one returns the overview, and one runs an action by calling the existing organiser functions, so the same rules apply as in the SQL editor. Names are unique among active people, so nobody can be both judge and admin.
+**An admin runs the vote from the website**, at `/#/hackathon/admin`, at the organisers' request (`supabase/hackathon_admin.sql`). The admin is another role on the voter record and signs in exactly like a judge. Two functions serve the page: one returns the overview, and one runs an action by calling the existing organiser functions, so the same rules apply as in the SQL editor. Names are unique among active people, so one login can't be both judge and admin.
+
+**Jonas is a judge and the second admin**, as an exception the organisers asked for. Jonas gets a second login, created with the existing `hackathon_set_admin_login('Admin Jonas')`. Nothing else changes: the database already accepts several admins, and the website already sends each login to its own page.
+
+- The name "Admin Jonas" gives a user ID that starts with `admin-`, so it isn't confused with the judge's ID, which starts with `jonas-`. It also keeps the two apart in `hackathon_admin_log`.
+- The logins have separate passwords and sessions, so using one doesn't sign Jonas out of the other.
+- Rejected: one login with both roles. It would mean changing the sign-in, permission and scoring functions on the day of the vote, and signing in to one page would sign Jonas out of the other.
+- Rejected: Jonas as admin only. It avoids the conflict of interest, but the organisers want Jonas to keep judging.
+
+The database can't tell that both logins belong to one person, so the conflict of interest is handled by the organisers (see Risks).
 
 An admin never sees a score. They could still give a judge a new temporary password and sign in as that judge. This is accepted because a judge must be able to get back in during the event; every action is recorded in `hackathon_admin_log`, and the judge is signed out, so it doesn't go unnoticed.
 
@@ -142,6 +151,7 @@ The logo has white lettering on its own teal background, so it keeps that backgr
 - **Code guessing** → Codes are too long to guess in practice. There is no separate rate limit.
 - **Teams vote for themselves in People's Choice** → Accepted. It is a separate award, and organisers can announce that rule.
 - **A dashboard user can read and change votes** → Limit dashboard access to two named organisers who are not judges. The published copy is protected from later mistakes, but not from someone with this access who changes it on purpose.
+- **Jonas both judges and can run the vote** → With the admin login, Jonas could give another judge a new temporary password and sign in as that judge, or see who has finished and choose when to close. Jonas can't see anyone's scores. The organisers accept this: Jonas has the same admin role as Kaneza Marie Stessy, not only as a backup. The two agree who opens, closes and publishes, so they don't act at the same moment. The other judges are told beforehand. Before publishing, an organiser who is not a judge checks `hackathon_admin_log` for actions by "Admin Jonas", because published results can't be changed.
 - **A wrong permission exposes votes** → An SQL test acts as the public role and confirms that tables and organiser functions are refused. Repeat the check with real HTTP requests before the event.
 - **GitGuardian** → If PR #12 is merged before its API key is added, every deploy is blocked, including this one.
 
@@ -153,7 +163,7 @@ The logo has white lettering on its own teal background, so it keeps that backgr
 4. On the day: add teams, create codes, open voting, check that every judge has finished, close voting, publish. If a judge is unfinished after closing, reopen.
 5. Afterwards: save the results into the site, export a backup, then delete the voter and vote records.
 
-**Rollback:** revert the pull request. The event page and the voting page can be reverted separately.
+**Rollback:** revert the pull request. The event page and the voting page can be reverted separately. To withdraw Jonas's admin login, run `select hackathon_cancel_judge('Admin Jonas');`, which works for any login by name and leaves the judge login "Jonas" alone.
 
 ## Open Questions
 

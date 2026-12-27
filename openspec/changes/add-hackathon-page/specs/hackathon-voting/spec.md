@@ -35,7 +35,7 @@ A judge SHALL sign in with a user ID and password. Organisers SHALL give each ju
 - **THEN** the old password and any open session stop working, and the saved scores are kept
 
 ### Requirement: Admin page
-An admin SHALL be able to run the vote from the website after signing in with a user ID and a password they chose themselves. The admin SHALL be able to add and remove teams before voting opens, see which judges have finished, open, close and publish the vote, and give a judge a new temporary password. The admin MUST NOT be a judge, and the page MUST NOT show any score. These limits MUST be enforced where votes are stored.
+An admin SHALL be able to run the vote from the website after signing in with a user ID and a password they chose themselves. The admin SHALL be able to add and remove teams before voting opens, see which judges have finished, open, close and publish the vote, and give a judge a new temporary password. An admin login MUST NOT be able to score or vote, a judge login MUST NOT be able to run the vote, and the page MUST NOT show any score. These limits MUST be enforced where votes are stored. More than one person MAY be an admin.
 
 #### Scenario: Admin runs the vote
 - **WHEN** a signed-in admin opens, closes or publishes the vote
@@ -56,6 +56,25 @@ An admin SHALL be able to run the vote from the website after signing in with a 
 #### Scenario: Organisers check what the admin did
 - **WHEN** organisers read the record in the database
 - **THEN** they see every completed admin action with its time and the admin's name
+
+### Requirement: Judge who is also an admin
+An admin SHALL NOT also be a judge, with one exception agreed by the organisers for this event: Jonas is a judge and the second admin, with the same admin rights as the first. Jonas SHALL have a separate login for each role, and the record of admin actions SHALL show which ones were done with Jonas's admin login.
+
+#### Scenario: Jonas uses both roles
+- **WHEN** Jonas is signed in as a judge and signs in to the admin page with the admin login
+- **THEN** both sessions keep working, and neither login gains the rights of the other
+
+#### Scenario: Two admins at the same time
+- **WHEN** Jonas and Kaneza Marie Stessy are both signed in to the admin page
+- **THEN** both can run the vote, and each sees the other's changes after pressing Refresh
+
+#### Scenario: Organisers check for a conflict of interest
+- **WHEN** organisers read the record of admin actions before publishing
+- **THEN** each action done with Jonas's admin login is listed under "Admin Jonas" with its time, including any new password given to another judge
+
+#### Scenario: Organisers end the exception
+- **WHEN** organisers cancel Jonas's admin login
+- **THEN** it stops working at once, and Jonas's judge login and scores are kept
 
 ### Requirement: Voting codes
 The system SHALL require a personal voting code for each audience vote. Each code SHALL belong to one audience member and be impractical to guess. Organisers SHALL be able to cancel a code or a judge.

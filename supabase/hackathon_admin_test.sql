@@ -127,6 +127,46 @@ begin
     'the public can call only the eight website functions, not: ' || coalesce(v_functions, 'none'));
 end $$;
 
+-- One person with a judge login and a separate admin login, beside another admin.
+do $$
+declare
+  a record; j record; k record; b record;
+  admin text; judge text; second text; t integer; r jsonb;
+begin
+  perform public.hackathon_reset('DELETE ALL HACKATHON DATA');
+  delete from public.hackathon_admin_log where true;
+  select * into a from public.hackathon_set_admin_login('Ada Admin');
+  select * into j from public.hackathon_set_judge_login('Ann');
+  select * into b from public.hackathon_set_judge_login('Ben');
+  admin := public.hackathon_judge_change_password(a.user_id, a.temporary_password, 'Admin-pass-1') ->> 'code';
+  judge := public.hackathon_judge_change_password(j.user_id, j.temporary_password, 'Judge-pass-1') ->> 'code';
+
+  select * into k from public.hackathon_set_admin_login('Admin Ann');
+  perform pg_temp.is_true(k.user_id like 'admin-%' and j.user_id like 'ann-%', 'the two user IDs are easy to tell apart');
+  r := public.hackathon_judge_change_password(k.user_id, k.temporary_password, 'Admin-pass-2');
+  second := r ->> 'code';
+  perform pg_temp.is_true(r ->> 'role' = 'admin' and r ->> 'name' = 'Admin Ann', 'the second login is an admin');
+
+  perform pg_temp.is_true(pg_temp.act(second, 'add_team', 'Team 1') = 'done', 'the second admin can add a team');
+  perform pg_temp.is_true(pg_temp.act(second, 'open') = 'done', 'the second admin can open voting');
+  select id into t from public.hackathon_teams;
+  perform pg_temp.is_true(pg_temp.act(judge, 'close') = 'not_signed_in', 'the judge login cannot run the vote');
+  perform pg_temp.is_true(public.hackathon_submit_scores(second, t, 5, 5, 5, 5) = '{"status": "wrong_role"}', 'the second admin login cannot score');
+  perform pg_temp.is_true(public.hackathon_submit_scores(judge, t, 8, 9, 6, 10) ->> 'status' = 'saved', 'the judge login can still score');
+  perform pg_temp.is_true(jsonb_array_length(public.hackathon_admin_overview(second) -> 'judges') = 2, 'admins are not listed as judges');
+  perform pg_temp.is_true(pg_temp.act(second, 'reset_judge', 'Ben') = 'done', 'the second admin can reset a judge');
+  perform pg_temp.is_true(pg_temp.act(admin, 'close') = 'done', 'the first admin is still signed in');
+  perform pg_temp.is_true(pg_temp.act(second, 'open') = 'done', 'the second admin can reopen what the first closed');
+  perform pg_temp.is_true((select string_agg(admin_name || ' ' || action, ', ' order by id) from public.hackathon_admin_log) =
+    'Admin Ann add_team, Admin Ann open, Admin Ann reset_judge, Ada Admin close, Admin Ann open', 'the record shows which admin did what');
+
+  -- Withdrawing the admin login leaves the judge alone.
+  perform public.hackathon_cancel_judge('Admin Ann');
+  perform pg_temp.is_true(pg_temp.act(second, 'close') = 'not_signed_in', 'a withdrawn admin is signed out');
+  perform pg_temp.is_true(public.hackathon_judge_login(k.user_id, 'Admin-pass-2') = '{"status": "login_not_recognised"}', 'a withdrawn admin cannot sign in');
+  perform pg_temp.is_true(jsonb_array_length(public.hackathon_ballot(judge) -> 'scores') = 1, 'the judge login and scores are kept');
+end $$;
+
 rollback;
 
 select 'All admin tests passed' as result;

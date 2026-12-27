@@ -381,6 +381,20 @@ function Voting() {
     );
   }
 
+  if (judge?.role === "admin") {
+    return (
+      <div className="vote-card">
+        <h2 ref={headingRef} tabIndex={-1}>
+          This login is for the admin
+        </h2>
+        <p>
+          <Link to="/hackathon/admin">Go to the admin page</Link> and sign in
+          there.
+        </p>
+      </div>
+    );
+  }
+
   if (judge) {
     return (
       <div className="vote-card">
@@ -411,7 +425,7 @@ function Voting() {
         <JudgeSignIn
           onSignedIn={async (session) => {
             setJudge(session);
-            await openBallot(session.code);
+            if (session.role !== "admin") await openBallot(session.code);
           }}
         />
         <button

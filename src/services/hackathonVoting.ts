@@ -35,7 +35,38 @@ export type SaveResult =
   | { status: "saved" | "wrong_role" | "unknown_team" | VotingBlock }
   | { status: "invalid_scores"; fields: CriterionKey[] };
 
-export type JudgeSession = { status: "signed_in"; code: string; name: string };
+export type JudgeSession = {
+  status: "signed_in";
+  code: string;
+  name: string;
+  /** Missing until supabase/hackathon_admin.sql has been run. */
+  role?: "judge" | "admin";
+};
+
+export type AdminOverview = {
+  status: "ok";
+  state: "not_open" | "open" | "closed" | "published";
+  teams: Team[];
+  /** `ready` means they have replaced their temporary password. */
+  judges: { name: string; ready: boolean; scored: number }[];
+  audience: { voted: number; codes: number };
+};
+
+export type AdminAction =
+  | { action: "open" | "close" | "publish" }
+  | { action: "add_team"; name: string; description: string }
+  | { action: "remove_team"; teamId: number }
+  | { action: "reset_judge"; name: string };
+
+export type AdminResult =
+  | {
+      status: "done";
+      judge?: string;
+      user_id?: string;
+      temporary_password?: string;
+    }
+  | { status: "refused"; message: string }
+  | { status: "not_signed_in" };
 
 /** Why a judge can't sign in or change their password. */
 export type LoginBlock =
@@ -106,6 +137,25 @@ export function changeJudgePassword(
     p_user_id: userId,
     p_password: password,
     p_new_password: newPassword,
+  });
+}
+
+export function loadAdminOverview(
+  code: string,
+): Promise<AdminOverview | { status: "not_signed_in" }> {
+  return call("hackathon_admin_overview", { p_code: code });
+}
+
+export function runAdminAction(
+  code: string,
+  action: AdminAction,
+): Promise<AdminResult> {
+  return call("hackathon_admin_action", {
+    p_code: code,
+    p_action: action.action,
+    p_name: "name" in action ? action.name : null,
+    p_description: "description" in action ? action.description : null,
+    p_team_id: "teamId" in action ? action.teamId : null,
   });
 }
 

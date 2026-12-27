@@ -378,8 +378,9 @@
   font-weight: 700;
 }
 
-/* Show user IDs and passwords exactly as typed. */
-.vote-card.vote-login input {
+/* Show user IDs, passwords and team names exactly as typed. */
+.vote-card.vote-login input,
+.vote-card .vote-login input {
   letter-spacing: normal;
   text-transform: none;
 }
@@ -451,6 +452,33 @@
 .vote-actions [role="status"] {
   color: var(--hack-green);
   font-weight: 700;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.admin-list li > span {
+  min-width: 0;
+}
+
+.admin-list span span {
+  display: block;
+}
+
+.admin-list .vote-link-button {
+  flex-shrink: 0;
+  min-height: 44px;
 }
 
 .vote-link-button {

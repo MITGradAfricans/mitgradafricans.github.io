@@ -34,6 +34,29 @@ A judge SHALL sign in with a user ID and password. Organisers SHALL give each ju
 - **WHEN** organisers give a judge a new temporary password
 - **THEN** the old password and any open session stop working, and the saved scores are kept
 
+### Requirement: Admin page
+An admin SHALL be able to run the vote from the website after signing in with a user ID and a password they chose themselves. The admin SHALL be able to add and remove teams before voting opens, see which judges have finished, open, close and publish the vote, and give a judge a new temporary password. The admin MUST NOT be a judge, and the page MUST NOT show any score. These limits MUST be enforced where votes are stored.
+
+#### Scenario: Admin runs the vote
+- **WHEN** a signed-in admin opens, closes or publishes the vote
+- **THEN** the page asks for confirmation, does it, and shows the new state
+
+#### Scenario: Action is not possible
+- **WHEN** an admin tries something the voting rules refuse, such as publishing before every judge has finished
+- **THEN** nothing changes, and the reason is shown beside the button they pressed
+
+#### Scenario: Someone else tries
+- **WHEN** a judge, an audience member or a visitor requests an admin action, from the page or directly from the voting service
+- **THEN** the system refuses it and changes nothing
+
+#### Scenario: Admin helps a judge who forgot their password
+- **WHEN** an admin gives a judge a new temporary password
+- **THEN** it is shown once, the judge's old password and session stop working, and their scores are kept
+
+#### Scenario: Organisers check what the admin did
+- **WHEN** organisers read the record in the database
+- **THEN** they see every completed admin action with its time and the admin's name
+
 ### Requirement: Voting codes
 The system SHALL require a personal voting code for each audience vote. Each code SHALL belong to one audience member and be impractical to guess. Organisers SHALL be able to cancel a code or a judge.
 

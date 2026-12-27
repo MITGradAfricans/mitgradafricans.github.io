@@ -93,6 +93,7 @@ begin
       unnest(array['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE']) as what;
   select string_agg(p.proname, ', ' order by p.proname) into v_functions from pg_proc p
     where p.pronamespace = 'public'::regnamespace and p.proname like 'hackathon\_%'
+      and p.proname not like 'hackathon\_admin\_%' -- checked in hackathon_admin_test.sql
       and has_function_privilege('anon', p.oid, 'EXECUTE');
   perform pg_temp.is_true(v_functions = 'hackathon_ballot, hackathon_judge_change_password, hackathon_judge_login, hackathon_results, hackathon_submit_favourite, hackathon_submit_scores',
     'the public can call only the six website functions, not: ' || coalesce(v_functions, 'none'));

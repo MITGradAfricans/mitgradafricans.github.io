@@ -21,7 +21,7 @@ See proposal.md for motivation and the specs for required behavior. These facts 
 
 **Non-Goals:**
 
-- An organiser admin screen. Organisers use the Supabase dashboard.
+- Managing people from the website. Organisers create judges, the admin and audience codes in the Supabase dashboard.
 - Team sign-up or project uploads on the site.
 - Registration on the site. It stays in the organisers' form.
 - Support for future hackathons. The data model covers this one event.
@@ -53,7 +53,11 @@ Replacing a judge's code changes the hash on the same voter record, so saved sco
 
 Audience members keep their paper codes: no account is needed for a single vote.
 
-### 3. The database is reachable only through six functions
+**An admin runs the vote from the website**, at `/#/hackathon/admin`, at the organisers' request (`supabase/hackathon_admin.sql`). The admin is another role on the voter record and signs in exactly like a judge. Two functions serve the page: one returns the overview, and one runs an action by calling the existing organiser functions, so the same rules apply as in the SQL editor. Names are unique among active people, so nobody can be both judge and admin.
+
+An admin never sees a score. They could still give a judge a new temporary password and sign in as that judge. This is accepted because a judge must be able to get back in during the event; every action is recorded in `hackathon_admin_log`, and the judge is signed out, so it doesn't go unnoticed.
+
+### 3. The database is reachable only through eight functions
 
 The tables have row-level security on with no policies, and the public roles `anon` and `authenticated` have no rights on them. The page can call only these functions:
 
@@ -62,11 +66,13 @@ The tables have row-level security on with no policies, and the public roles `an
 | `hackathon_ballot(code)` | Returns the role, voting state, teams and the voter's own saved ballot |
 | `hackathon_judge_login(user ID, password)` | Signs a judge in, or asks for a new password |
 | `hackathon_judge_change_password(user ID, password, new password)` | Replaces the password and signs the judge in |
+| `hackathon_admin_overview(code)` | Returns the state, teams, which judges have finished, and the number of audience votes |
+| `hackathon_admin_action(code, action, …)` | Runs one admin action, or returns the reason it was refused |
 | `hackathon_submit_scores(code, team, four scores)` | Saves or replaces one judge's scores for one team |
 | `hackathon_submit_favourite(code, team)` | Saves or replaces one audience vote |
 | `hackathon_results()` | Returns team names, judge scores, ranks and the People's Choice winner names, or nothing until published. Never returns vote counts |
 
-They run as `security definer` with an empty `search_path` and fully qualified names. Execute rights are revoked from `public`, `anon` and `authenticated` for every function first, because Postgres and Supabase grant them by default. Then `anon` gets execute on these six only. Each function checks the code, role and voting state itself.
+They run as `security definer` with an empty `search_path` and fully qualified names. Execute rights are revoked from `public`, `anon` and `authenticated` for every function first, because Postgres and Supabase grant them by default. Then `anon` gets execute on these eight only. Each function checks the code, role and voting state itself.
 
 Organiser functions (create, replace or cancel codes, open, close, publish, check progress, reset) get no public grant and run only from the dashboard.
 

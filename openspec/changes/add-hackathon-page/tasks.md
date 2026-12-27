@@ -95,6 +95,13 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 - [x] 10.3 With the organisers' approval, before voting opens, create the login "Admin Jonas" on the hosted project and save it in private English and French files outside the repo; verify that it must choose a new password, and that every other login, the teams and the voting state are unchanged
 - [x] 10.4 Open the pull request; it changes only the test, the guide and this plan, so the website stays the same
 
+## 11. Lionel replaces Jonas as a judge
+
+- [x] 11.1 On a local database that starts like the hosted one, cancel "Jonas" as a judge and create "Lionel"; verify that Jonas's judge login is refused, "Admin Jonas" can still run the vote, Lionel can score, and the results can be published without Jonas
+- [x] 11.2 With the organisers' approval, while voting has not opened and there are no scores, do the same on the hosted project; verify that the other logins, the teams and the voting state are unchanged
+- [x] 11.3 Save Lionel's login in the private judge file outside the repo, mark Jonas's section as cancelled, and remove the mention of his judge login from his admin files; verify that Lionel's login must choose a new password
+- [x] 11.4 In `docs/hackathon-voting.md`, replace the exception with the rule that nobody is both judge and admin; open the pull request
+
 ## Workflow follow-up
 
 - After the event, save the published results into `src/constants/hackathonResults.ts` through a new pull request.

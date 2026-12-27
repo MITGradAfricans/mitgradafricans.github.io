@@ -60,7 +60,7 @@ select * from hackathon_create_audience_codes(30);
 
 ### 5. Create the admin's login
 
-The admin runs the vote from the website, without Supabase, and never sees any scores. You can have more than one admin. An admin should not also be a judge; see the one exception below.
+The admin runs the vote from the website, without Supabase, and never sees any scores. You can have more than one admin. **Nobody should be both a judge and an admin.** The database only compares names, so check this yourself.
 
 ```sql
 select * from hackathon_set_admin_login('Admin name');
@@ -76,13 +76,17 @@ On that page, the admin can add and remove teams before voting opens, see which 
 select * from hackathon_admin_log order by id;
 ```
 
-**Exception for this event:** Jonas is a judge and also an admin, with the same rights as the first admin. Jonas has two separate logins: "Jonas" on the voting page, and "Admin Jonas" on the admin page. Tell the other judges, and agree which admin opens, closes and publishes the vote.
+If there are two admins, agree who opens, closes and publishes the vote.
 
-To withdraw that admin login without touching the judge login or its scores:
+**To make a judge an admin instead**, do this before voting opens. Cancel their judge login, which can't be undone, then create the admin login and a login for the new judge:
 
 ```sql
-select hackathon_cancel_judge('Admin Jonas');
+select hackathon_cancel_judge('Old judge');
+select * from hackathon_set_admin_login('Admin Old judge');
+select * from hackathon_set_judge_login('New judge');
 ```
+
+`hackathon_cancel_judge` also withdraws an admin login, if you give the admin's name.
 
 ### 6. Print the slips
 

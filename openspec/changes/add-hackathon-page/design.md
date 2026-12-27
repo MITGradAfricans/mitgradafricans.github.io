@@ -25,7 +25,7 @@ See proposal.md for motivation and the specs for required behavior. These facts 
 - Team sign-up or project uploads on the site.
 - Registration on the site. It stays in the organisers' form.
 - Support for future hackathons. The data model covers this one event.
-- French or Kirundi versions of the pages.
+- A Kirundi version, or a French version of the event page. The voting, admin and results screens are in French and English.
 
 ## Decisions
 
@@ -56,6 +56,8 @@ Audience members keep their paper codes: no account is needed for a single vote.
 **An admin runs the vote from the website**, at `/#/hackathon/admin`, at the organisers' request (`supabase/hackathon_admin.sql`). The admin is another role on the voter record and signs in exactly like a judge. Two functions serve the page: one returns the overview, and one runs an action by calling the existing organiser functions, so the same rules apply as in the SQL editor. Names are unique among active people, so nobody can be both judge and admin.
 
 An admin never sees a score. They could still give a judge a new temporary password and sign in as that judge. This is accepted because a judge must be able to get back in during the event; every action is recorded in `hackathon_admin_log`, and the judge is signed out, so it doesn't go unnoticed.
+
+**The voting, sign-in, admin and results screens are in French and English**, at the organisers' request. All their text is in `src/constants/hackathonText.ts`, where the type check fails if one language misses an entry. The first language is the browser's; the visitor's own choice is kept in `localStorage`, which holds nothing else. The database still explains a refused admin action in English, and the page translates the known messages. An unknown message is shown in English with a French introduction, so changing the wording in the SQL files means changing it there too.
 
 ### 3. The database is reachable only through eight functions
 

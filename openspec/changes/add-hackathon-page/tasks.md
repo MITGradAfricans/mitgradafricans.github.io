@@ -80,8 +80,13 @@ Groups 1 and 2 ship as the first pull request. Groups 3 to 5 ship as the second.
 
 - [x] 8.1 Write `supabase/hackathon_admin.sql` with an admin role, the overview, the actions and a record of them; verify with `supabase/hackathon_admin_test.sql` on a local database that starts with existing judges, one of them removed and one with a chosen password
 - [x] 8.2 Add the admin page; verify the whole vote against a local database, from adding teams to published results, including refusals, a new password for a judge, a second device, a lost connection, and 320, 375, 800 and 1280 pixels, and rerun the judge sign-in checks
-- [ ] 8.3 With the organisers' approval, run both SQL files on the hosted project and create the admin's login; verify that the judges and their passwords are kept
-- [ ] 8.4 Open the pull request, and check the admin sign-in on the live site after it is merged, before the closing session at 3:30 PM on December 27
+- [x] 8.3 With the organisers' approval, run both SQL files on the hosted project and create the admin's login; verify that the judges and their passwords are kept
+- [x] 8.4 Open the pull request, and check the admin sign-in on the live site after it is merged, before the closing session at 3:30 PM on December 27
+
+## 9. French
+
+- [x] 9.1 Add French to the voting, sign-in, admin and results screens with a language button; verify the whole vote in French against a local database, including refusals, a lost connection, switching with unsaved scores, and 320, 375, 800 and 1280 pixels, and rerun the English admin and sign-in checks
+- [ ] 9.2 Open the pull request, and check both languages on the live site after it is merged, before the closing session at 3:30 PM on December 27
 
 ## Workflow follow-up
 

@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import {
+  LanguageSwitch,
+  Message,
+  useHackathonText,
+} from "../components/HackathonLanguage";
 import HeroSection from "../components/HeroSection";
 import JudgeSignIn from "../components/JudgeSignIn";
 import {
@@ -11,18 +16,6 @@ import {
   loadAdminOverview,
   runAdminAction,
 } from "../services/hackathonVoting";
-
-const STATE_LABELS: Record<AdminOverview["state"], string> = {
-  not_open: "Voting has not opened yet",
-  open: "Voting is open",
-  closed: "Voting is closed",
-  published: "The results are published",
-};
-
-const SIGNED_OUT =
-  "You are no longer signed in here, because you signed in somewhere else or your password was reset. Sign out below, then sign in again.";
-const NOT_REACHED =
-  "We couldn't confirm that with the voting service. Check your connection, press Refresh to see the current state, then try again if needed.";
 
 type Area = "voting" | "judges" | "teams";
 
@@ -42,11 +35,12 @@ function AdminPanel({
   session: JudgeSession;
   onLeave: () => void;
 }) {
+  const { t } = useHackathonText();
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [teamName, setTeamName] = useState("");
   const [description, setDescription] = useState("");
-  const [notice, setNotice] = useState("");
-  const [problem, setProblem] = useState("");
+  const [notice, setNotice] = useState<Message>(null);
+  const [problem, setProblem] = useState<Message>(null);
   /** Messages appear in the section whose button was pressed. */
   const [area, setArea] = useState<Area>("voting");
   const [login, setLogin] = useState<{
@@ -60,7 +54,7 @@ function AdminPanel({
   const refresh = async () => {
     const result = await loadAdminOverview(session.code);
     if (result.status === "ok") setOverview(result);
-    else setProblem(SIGNED_OUT);
+    else setProblem({ text: (t) => t.adminSignedOut });
   };
 
   /** Runs one task at a time and reports a lost connection. */
@@ -68,12 +62,12 @@ function AdminPanel({
     if (busy) return;
     setBusy(true);
     setArea(where);
-    setProblem("");
-    setNotice("");
+    setProblem(null);
+    setNotice(null);
     try {
       await task();
     } catch {
-      setProblem(NOT_REACHED);
+      setProblem({ text: (t) => t.adminNotReached });
     } finally {
       setBusy(false);
     }
@@ -88,7 +82,7 @@ function AdminPanel({
 
   const act = (
     action: AdminAction,
-    success: string,
+    success: Message,
     question?: string,
     onDone?: () => void,
   ) => {
@@ -97,11 +91,12 @@ function AdminPanel({
       setLogin(null);
       const result = await runAdminAction(session.code, action);
       if (result.status === "not_signed_in") {
-        setProblem(SIGNED_OUT);
+        setProblem({ text: (t) => t.adminSignedOut });
         return;
       }
       if (result.status === "refused") {
-        setProblem(result.message);
+        const { message } = result;
+        setProblem({ text: (t) => t.refused(message) });
       } else {
         setNotice(success);
         if (result.temporary_password && result.user_id && result.judge) {
@@ -119,15 +114,16 @@ function AdminPanel({
 
   const addTeam = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!teamName.trim()) {
+    const added = teamName.trim();
+    if (!added) {
       setArea("teams");
-      setNotice("");
-      setProblem("Enter the team's name.");
+      setNotice(null);
+      setProblem({ text: (t) => t.teamNameMissing });
       return;
     }
     act(
       { action: "add_team", name: teamName, description },
-      `${teamName.trim()} is added.`,
+      { text: (t) => t.teamAdded(added) },
       undefined,
       () => {
         setTeamName("");
@@ -144,10 +140,14 @@ function AdminPanel({
   const messages = (where: Area) => (
     <>
       <div role="status">
-        {area === where && notice && <p className="vote-progress">{notice}</p>}
+        {area === where && notice && (
+          <p className="vote-progress">{notice.text(t)}</p>
+        )}
       </div>
       <div role="alert">
-        {area === where && problem && <p className="vote-problem">{problem}</p>}
+        {area === where && problem && (
+          <p className="vote-problem">{problem.text(t)}</p>
+        )}
       </div>
     </>
   );
@@ -155,15 +155,15 @@ function AdminPanel({
   return (
     <>
       <h2 ref={headingRef} tabIndex={-1}>
-        {overview ? STATE_LABELS[overview.state] : "Loading…"}
+        {overview ? t.states[overview.state] : t.loading}
       </h2>
-      <p>Signed in as {session.name}.</p>
+      <p>{t.signedInAs(session.name)}</p>
       {!overview && messages("voting")}
 
       {overview && (
         <>
           <div className="vote-card">
-            <h3>Voting</h3>
+            <h3>{t.voting}</h3>
             <div className="vote-actions">
               {(state === "not_open" || state === "closed") && (
                 <button
@@ -173,14 +173,14 @@ function AdminPanel({
                   onClick={() =>
                     act(
                       { action: "open" },
-                      "Voting is open.",
+                      { text: (t) => t.votingOpened },
                       state === "not_open"
-                        ? `Open voting with ${teams.length} ${teams.length === 1 ? "team" : "teams"}? After this, teams can't be added or removed.`
-                        : "Reopen voting? Everything saved so far is kept.",
+                        ? t.confirmOpen(teams.length)
+                        : t.confirmReopen,
                     )
                   }
                 >
-                  {state === "closed" ? "Reopen voting" : "Open voting"}
+                  {state === "closed" ? t.reopenVoting : t.openVoting}
                 </button>
               )}
               {state === "open" && (
@@ -191,14 +191,16 @@ function AdminPanel({
                   onClick={() =>
                     act(
                       { action: "close" },
-                      "Voting is closed.",
+                      { text: (t) => t.votingClosed },
                       unfinished.length > 0
-                        ? `These judges haven't scored every team: ${unfinished.map(({ name }) => name).join(", ")}. Close voting anyway? You can reopen it.`
-                        : "Close voting? You can reopen it until the results are published.",
+                        ? t.confirmCloseEarly(
+                            unfinished.map(({ name }) => name).join(", "),
+                          )
+                        : t.confirmClose,
                     )
                   }
                 >
-                  Close voting
+                  {t.closeVoting}
                 </button>
               )}
               {state === "closed" && (
@@ -209,12 +211,12 @@ function AdminPanel({
                   onClick={() =>
                     act(
                       { action: "publish" },
-                      "The results are on the hackathon page.",
-                      "Publish the results? Everyone will see them straight away, and this can't be undone.",
+                      { text: (t) => t.resultsPublished },
+                      t.confirmPublish,
                     )
                   }
                 >
-                  Publish the results
+                  {t.publishResults}
                 </button>
               )}
               <button
@@ -222,23 +224,21 @@ function AdminPanel({
                 className="vote-link-button"
                 onClick={() => attempt("voting", refresh)}
               >
-                {busy ? "Working…" : "Refresh"}
+                {busy ? t.working : t.refresh}
               </button>
             </div>
             {messages("voting")}
             {state === "published" && (
               <p>
-                <Link to="/hackathon">See the results</Link>
+                <Link to="/hackathon">{t.seeResults}</Link>
               </p>
             )}
           </div>
 
           <div className="vote-card">
-            <h3>Judges</h3>
+            <h3>{t.judges}</h3>
             <p>
-              Scores stay private. Here you only see who has finished. The
-              audience has cast {overview.audience.voted} of{" "}
-              {overview.audience.codes} votes.
+              {t.judgesHelp(overview.audience.voted, overview.audience.codes)}
             </p>
             <ul className="admin-list">
               {judges.map(({ name, ready, scored }) => (
@@ -248,51 +248,48 @@ function AdminPanel({
                     <span>
                       {ready
                         ? teams.length > 0 && scored === teams.length
-                          ? "✓ All teams scored"
-                          : `${scored} of ${teams.length} teams scored`
-                        : "Hasn't chosen a password yet"}
+                          ? t.allScored
+                          : t.teamsScored(scored, teams.length)
+                        : t.notReadyYet}
                     </span>
                   </span>
                   {state !== "published" && (
                     <button
                       type="button"
                       className="vote-link-button"
-                      aria-label={`New temporary password for ${name}`}
+                      aria-label={t.newPasswordFor(name)}
                       onClick={() =>
                         act(
                           { action: "reset_judge", name },
-                          `${name} has a new temporary password.`,
-                          `Give ${name} a new temporary password? Their current password stops working and they are signed out. Their scores are kept.`,
+                          { text: (t) => t.hasNewPassword(name) },
+                          t.confirmNewPassword(name),
                         )
                       }
                     >
-                      New password
+                      {t.newPassword}
                     </button>
                   )}
                 </li>
               ))}
             </ul>
-            {judges.length === 0 && <p>There are no judges yet.</p>}
+            {judges.length === 0 && <p>{t.noJudges}</p>}
             {messages("judges")}
             {login && (
               <>
                 <p>
-                  User ID: <strong>{login.user_id}</strong>
+                  {t.userIdIs} <strong>{login.user_id}</strong>
                 </p>
                 <p>
-                  Temporary password:{" "}
+                  {t.temporaryPasswordIs}{" "}
                   <strong>{login.temporary_password}</strong>
                 </p>
-                <p>
-                  Give this to {login.judge} privately. It is shown only once,
-                  and they must choose their own password when they sign in.
-                </p>
+                <p>{t.givePrivately(login.judge)}</p>
               </>
             )}
           </div>
 
           <div className="vote-card">
-            <h3>Teams</h3>
+            <h3>{t.teams}</h3>
             <ul className="admin-list">
               {teams.map(({ id, name, description: about }) => (
                 <li key={id}>
@@ -304,26 +301,26 @@ function AdminPanel({
                     <button
                       type="button"
                       className="vote-link-button"
-                      aria-label={`Remove ${name}`}
+                      aria-label={t.removeTeam(name)}
                       onClick={() =>
                         act(
                           { action: "remove_team", teamId: id },
-                          `${name} is removed.`,
-                          `Remove ${name}?`,
+                          { text: (t) => t.teamRemoved(name) },
+                          t.confirmRemove(name),
                         )
                       }
                     >
-                      Remove
+                      {t.remove}
                     </button>
                   )}
                 </li>
               ))}
             </ul>
-            {teams.length === 0 && <p>There are no teams yet.</p>}
+            {teams.length === 0 && <p>{t.noTeams}</p>}
             {messages("teams")}
             {state === "not_open" ? (
               <form className="vote-login" onSubmit={addTeam} noValidate>
-                <label htmlFor="team-name">Team name</label>
+                <label htmlFor="team-name">{t.teamName}</label>
                 <input
                   id="team-name"
                   type="text"
@@ -332,9 +329,7 @@ function AdminPanel({
                   autoComplete="off"
                   onChange={(event) => setTeamName(event.target.value)}
                 />
-                <label htmlFor="team-description">
-                  Short description (optional)
-                </label>
+                <label htmlFor="team-description">{t.teamDescription}</label>
                 <input
                   id="team-description"
                   type="text"
@@ -348,32 +343,33 @@ function AdminPanel({
                   className="btn vote-button"
                   aria-disabled={busy}
                 >
-                  Add team
+                  {t.addTeam}
                 </button>
               </form>
             ) : (
-              <p>Teams can't be added or removed once voting has opened.</p>
+              <p>{t.teamsLocked}</p>
             )}
           </div>
         </>
       )}
       <button type="button" className="vote-link-button" onClick={onLeave}>
-        Sign out
+        {t.signOut}
       </button>
     </>
   );
 }
 
 function Admin() {
+  const { t } = useHackathonText();
   const [session, setSession] = useState<JudgeSession | null>(null);
 
   if (!isVotingConfigured) {
-    return <p className="vote-card">Voting is unavailable right now.</p>;
+    return <p className="vote-card">{t.unavailable}</p>;
   }
   if (!session) {
     return (
       <JudgeSignIn
-        title="Admin sign-in"
+        title={t.adminSignIn}
         onSignedIn={async (signedIn) => setSession(signedIn)}
       />
     );
@@ -381,10 +377,9 @@ function Admin() {
   if (session.role !== "admin") {
     return (
       <div className="vote-card">
-        <h2>This login is for a judge</h2>
+        <h2>{t.judgeLoginHere}</h2>
         <p>
-          <Link to="/hackathon/vote">Go to the voting page</Link> and sign in
-          there.
+          <Link to="/hackathon/vote">{t.goToVoting}</Link> {t.andSignInThere}
         </p>
       </div>
     );
@@ -399,20 +394,26 @@ function Admin() {
 }
 
 function HackathonAdmin() {
+  const { language, t } = useHackathonText();
   return (
     <div className="hackathon-page">
       <HeroSection
         sectionClassName="hackathon-hero hackathon-hero--short"
         contentClassName="hackathon-hero-content"
       >
-        <p className="hackathon-eyebrow">Agritech &amp; AI Hackathon</p>
-        <h2 className="hero-headline">Run the vote</h2>
+        <p className="hackathon-eyebrow" lang={language}>
+          {t.eventName}
+        </p>
+        <h2 className="hero-headline" lang={language}>
+          {t.adminTitle}
+        </h2>
       </HeroSection>
       <div className="hackathon-stripe" aria-hidden="true" />
-      <section className="hackathon-section hackathon-vote">
+      <section className="hackathon-section hackathon-vote" lang={language}>
+        <LanguageSwitch />
         <Admin />
         <p>
-          <Link to="/hackathon">Back to the hackathon page</Link>
+          <Link to="/hackathon">{t.backToHackathon}</Link>
         </p>
       </section>
       <Footer />

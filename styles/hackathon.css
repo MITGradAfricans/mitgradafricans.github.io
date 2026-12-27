@@ -307,6 +307,35 @@
   font-size: 1.4rem;
 }
 
+/* Language button on the voting, admin and results screens */
+.hackathon-language {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.hackathon-language button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--hack-green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--hack-green);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.hackathon-language button[aria-pressed="true"] {
+  background: var(--hack-green);
+  color: var(--white);
+}
+
+.hackathon-language button:focus-visible {
+  outline: 3px solid var(--aga-yellow-dark);
+  outline-offset: 2px;
+}
+
 /* Voting page */
 .hackathon-hero--short {
   min-height: 0;
